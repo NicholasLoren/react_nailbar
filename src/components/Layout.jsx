@@ -1,5 +1,5 @@
 import { useState, useEffect, useSyncExternalStore } from 'react'
-import { Outlet } from 'react-router-dom'
+import { Outlet, useLocation } from 'react-router-dom'
 import Navigation from './Navigation'
 import Footer from './Footer'
 import BackToTop from './BackToTop'
@@ -17,6 +17,13 @@ export default function Layout() {
   )
   const [choice, setDarkMode] = useState(null)
   const darkMode = choice ?? initialDark
+
+  // New page → start at the top (unless the link targets a #section)
+  const { pathname, hash } = useLocation()
+  useEffect(() => {
+    // 'instant': the site sets scroll-behavior: smooth, which would animate this
+    if (!hash) window.scrollTo({ top: 0, behavior: 'instant' })
+  }, [pathname, hash])
 
   useEffect(() => {
     if (choice === null) return

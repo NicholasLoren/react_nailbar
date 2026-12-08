@@ -6,6 +6,7 @@ import Services from './pages/Services'
 import Gallery from './pages/Gallery'
 import Contact from './pages/Contact'
 import NotFound from './pages/NotFound'
+import ServicePage from './pages/ServicePage'
 
 // The router itself is supplied by the caller: BrowserRouter in main.jsx,
 // StaticRouter in entry-server.jsx (build-time prerender).
@@ -16,6 +17,7 @@ export default function App() {
         <Route index element={<Home />} />
         <Route path="about" element={<About />} />
         <Route path="services" element={<Services />} />
+        <Route path="services/:slug" element={<ServicePage />} />
         <Route path="gallery" element={<Gallery />} />
         <Route path="contact" element={<Contact />} />
         <Route path="*" element={<NotFound />} />

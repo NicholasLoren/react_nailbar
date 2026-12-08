@@ -12,7 +12,7 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import {
-  pageSeo, SITE_URL, DEFAULT_IMAGE, getFullTitle, getBreadcrumbSchema, getPageSchema, getVideoSchema, siteSchema,
+  pageSeo, SITE_URL, DEFAULT_IMAGE, getFullTitle, getBreadcrumbSchema, getPageSchema, getVideoSchema, getServiceSchema, siteSchema,
 } from '../src/data/seo.js'
 import { galleryItems } from '../src/data/gallery.js'
 
@@ -43,7 +43,7 @@ function buildHtml(path, meta) {
   const image = meta.image || DEFAULT_IMAGE
   const imageAlt = escapeAttr(meta.imageAlt || fullTitle)
   const description = escapeAttr(meta.description)
-  const schemas = [siteSchema, getPageSchema(path, meta), getBreadcrumbSchema(path, meta.title), getVideoSchema(path)].filter(Boolean)
+  const schemas = [siteSchema, getPageSchema(path, meta), getBreadcrumbSchema(path, meta.title), getServiceSchema(path), getVideoSchema(path)].filter(Boolean)
 
   let html = baseHtml
   html = replaceTag(html, /<title>.*?<\/title>/s, `<title>${escapeAttr(fullTitle)}</title>`, 'title')
@@ -68,12 +68,16 @@ function build404() {
   html = replaceTag(html, /<meta name="robots" content="[^"]*"\s*\/?>/, '<meta name="robots" content="noindex, follow" />', 'robots')
   // A 404 has no canonical URL of its own.
   html = replaceTag(html, /\s*<link rel="canonical" href="[^"]*"\s*\/?>/, '', 'canonical')
-  return injectBody(html, render('/__not-found__'))
+  // Served for *any* unknown URL, so the client can't hydrate it against a
+  // matching route: data-fresh tells main.jsx to render from scratch.
+  html = replaceTag(html, /<div id="root"><\/div>/, '<div id="root" data-fresh></div>', 'root (404)')
+  return html.replace('<div id="root" data-fresh></div>', () => `<div id="root" data-fresh>${render('/__not-found__')}</div>`)
 }
 
 function buildSitemap() {
   const today = new Date().toISOString().split('T')[0]
   const priority = { '/': '1.0', '/services': '0.9', '/contact': '0.9', '/gallery': '0.8', '/about': '0.7' }
+  // Service landing pages default to 0.8 (see below)
   const imagesFor = {
     '/': [DEFAULT_IMAGE],
     '/gallery': galleryItems.map((g) => `${SITE_URL}${g.image}`),
@@ -85,7 +89,7 @@ function buildSitemap() {
     return `  <url>
     <loc>${SITE_URL}${path === '/' ? '/' : path}</loc>
     <lastmod>${today}</lastmod>
-    <priority>${priority[path] || '0.7'}</priority>${images}
+    <priority>${priority[path] || (path.startsWith('/services/') ? '0.8' : '0.7')}</priority>${images}
   </url>`
   })
   return `<?xml version="1.0" encoding="UTF-8"?>
@@ -102,9 +106,10 @@ for (const [path, meta] of Object.entries(pageSeo)) {
   } else {
     const slug = path.replace(/^\//, '')
     // Both /gallery and /gallery/ resolve to a static file on Netlify, so
-    // neither falls through to the 404 page or a redirect.
-    writeFileSync(`${distDir}${slug}.html`, html)
+    // neither falls through to the 404 page or a redirect. Nested routes
+    // (/services/manicures) live under their parent's folder.
     mkdirSync(`${distDir}${slug}/`, { recursive: true })
+    writeFileSync(`${distDir}${slug}.html`, html)
     writeFileSync(`${distDir}${slug}/index.html`, html)
   }
 }

@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react'
 import { Link } from 'react-router-dom'
+import { services, servicePath } from '../data/services'
 
 const instagramImages = [
   '/images/gold-charm-nude-nails-01.webp',
@@ -60,7 +61,7 @@ export default function Footer() {
   return (
     <footer style={{ background: 'var(--bg-elevated)', borderTop: '1px solid var(--border)' }}>
       <div className="max-w-7xl mx-auto px-6 lg:px-12 py-20">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-14">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-14">
 
           {/* Brand */}
           <div className="lg:col-span-2">
@@ -104,6 +105,21 @@ export default function Footer() {
                   <Link to={to} className="text-sm transition-colors duration-200 hover:opacity-70"
                     style={{ color: 'var(--text-2)' }}>
                     {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Services */}
+          <div>
+            <p className="text-xs font-semibold tracking-[0.2em] uppercase mb-8" style={{ color: 'var(--text-3)' }}>Services</p>
+            <ul className="space-y-4">
+              {services.map((svc) => (
+                <li key={svc.slug}>
+                  <Link to={servicePath(svc)} className="text-sm transition-colors duration-200 hover:opacity-70"
+                    style={{ color: 'var(--text-2)' }}>
+                    {svc.title}
                   </Link>
                 </li>
               ))}

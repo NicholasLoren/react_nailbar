@@ -12,7 +12,13 @@ const serviceOptions = ['Manicure','Pedicure','Acrylic Nails','Artificial Nails'
 const timeOptions = ['9:00 AM','10:00 AM','11:00 AM','12:00 PM','1:00 PM','2:00 PM','3:00 PM','4:00 PM','5:00 PM','6:00 PM','7:00 PM','8:00 PM']
 const noopSubscribe = () => () => {}
 const getToday = () => new Date().toISOString().split('T')[0]
-const initialForm = { name: '', email: '', phone: '', service: '', date: '', time: '', message: '' }
+// service: null = not chosen yet, so the ?service= preset (from a service page's
+// "Book" button) shows until the visitor picks something themselves.
+const initialForm = { name: '', email: '', phone: '', service: null, date: '', time: '', message: '' }
+const getPresetService = () => {
+  const s = new URLSearchParams(window.location.search).get('service')
+  return serviceOptions.includes(s) ? s : ''
+}
 
 const contactInfo = [
   {
@@ -40,6 +46,9 @@ export default function Contact() {
   // Empty in the prerendered HTML (no stale build date); the visitor's
   // today is filled in right after hydration.
   const todayDate = useSyncExternalStore(noopSubscribe, getToday, () => '')
+  // '' in the prerendered HTML; read from the URL right after hydration
+  const presetService = useSyncExternalStore(noopSubscribe, getPresetService, () => '')
+  const service = form.service ?? presetService
   const [errorMsg, setErrorMsg] = useState('')
   const [heroRef, heroInView] = useInView()
   const [formRef, formInView] = useInView()
@@ -59,7 +68,7 @@ export default function Contact() {
           from_email: form.email,
           reply_to: form.email,
           phone: form.phone,
-          service: form.service,
+          service,
           preferred_date: form.date,
           preferred_time: form.time,
           message: form.message,
@@ -198,7 +207,7 @@ export default function Contact() {
 
                       <div>
                         <label htmlFor="service" className="block text-xs font-medium tracking-wide mb-2 uppercase" style={labelStyle}>Service</label>
-                        <select id="service" name="service" className={field} style={fieldStyle} value={form.service} onChange={handleChange}>
+                        <select id="service" name="service" className={field} style={fieldStyle} value={service} onChange={handleChange}>
                           <option value="">Select…</option>
                           {serviceOptions.map((s) => <option key={s} value={s}>{s}</option>)}
                         </select>

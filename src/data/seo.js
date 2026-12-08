@@ -1,4 +1,4 @@
-import { services } from './services.js'
+import { services, servicePath } from './services.js'
 import { videoClips, getClip } from './videos.js'
 
 export const SITE_URL = 'https://thenailbarug.com'
@@ -11,6 +11,7 @@ export const pageLabels = {
   '/services': 'Services',
   '/gallery': 'Gallery',
   '/contact': 'Contact',
+  ...Object.fromEntries(services.map((s) => [servicePath(s), s.title])),
 }
 
 export const pageSeo = {
@@ -28,7 +29,7 @@ export const pageSeo = {
     imageAlt: 'The Nail Bar UG team at work in Kampala',
   },
   '/services': {
-    title: 'Nail Services: Manicures, Pedicures, Acrylics & More',
+    title: 'Nail Services in Kampala',
     description:
       'Discover our full range of luxury nail services in Kampala: manicures, pedicures, acrylic nails, gel builder nails, ombre nails, eyelash extensions, and eyebrow shaping.',
     image: `${SITE_URL}/images/french-white-gold-floral-02.jpg`,
@@ -47,6 +48,13 @@ export const pageSeo = {
       'Book your nail appointment at The Nail Bar UG in Kampala. Call +256 772 054 361 or fill out our online form. Open 7 days: Mon–Sat 9 AM – 9 PM, Sun 9 AM – 7 PM.',
     imageAlt: 'Book an appointment at The Nail Bar UG, Kampala',
   },
+  // One landing page per service (src/pages/ServicePage.jsx)
+  ...Object.fromEntries(services.map((svc) => [servicePath(svc), {
+    title: svc.page.seoTitle,
+    description: svc.page.metaDescription,
+    image: `${SITE_URL}/images/og/${svc.slug}.jpg`,
+    imageAlt: `${svc.title} at The Nail Bar UG, Kampala`,
+  }])),
 }
 
 export function getFullTitle(title) {
@@ -59,8 +67,12 @@ export function getBreadcrumbSchema(path, title) {
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+      // Nested pages (/services/manicures) get every parent level as a crumb
       ...(path && path !== '/'
-        ? [{ '@type': 'ListItem', position: 2, name: pageLabels[path] || title, item: `${SITE_URL}${path}` }]
+        ? path.split('/').slice(1).map((_, i, parts) => {
+          const p = `/${parts.slice(0, i + 1).join('/')}`
+          return { '@type': 'ListItem', position: i + 2, name: pageLabels[p] || title, item: `${SITE_URL}${p}` }
+        })
         : []),
     ],
   }
@@ -132,7 +144,7 @@ export const siteSchema = {
             '@type': 'Service',
             name: s.title,
             description: s.description,
-            url: `${SITE_URL}/services`,
+            url: `${SITE_URL}${servicePath(s)}`,
           },
         })),
       },
@@ -160,6 +172,7 @@ export function getPageSchema(path, meta) {
 // ── Videos ──────────────────────────────────────────────────────────────────
 // Which clips each page shows, so their VideoObject markup sits on that page.
 const pageVideos = {
+  ...Object.fromEntries(services.filter((s) => s.page.video).map((s) => [servicePath(s), [s.page.video]])),
   '/': ['manicure-pedicure-process', 'red-french-almond-nails', 'burgundy-marble-gold-nails'],
   '/services': ['milky-french-manicure', 'manicure-pedicure-process', 'red-french-almond-nails', 'burgundy-marble-gold-nails'],
   '/gallery': videoClips.map((c) => c.slug),
@@ -180,5 +193,38 @@ export function getVideoSchema(path) {
       duration: `PT${c.seconds}S`,
       publisher: { '@id': BUSINESS_ID },
     })),
+  }
+}
+
+// ── Service pages ───────────────────────────────────────────────────────────
+// A Service node (offered by the salon) plus the page's FAQs.
+export function getServiceSchema(path) {
+  const svc = services.find((s) => servicePath(s) === path)
+  if (!svc) return null
+  const url = `${SITE_URL}${path}`
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Service',
+        '@id': `${url}#service`,
+        name: svc.title,
+        serviceType: svc.title,
+        description: `${svc.page.intro} ${svc.description}`,
+        url,
+        image: `${SITE_URL}/images/og/${svc.slug}.jpg`,
+        provider: { '@id': BUSINESS_ID },
+        areaServed: { '@type': 'City', name: 'Kampala' },
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${url}#faq`,
+        mainEntity: svc.page.faqs.map(([q, a]) => ({
+          '@type': 'Question',
+          name: q,
+          acceptedAnswer: { '@type': 'Answer', text: a },
+        })),
+      },
+    ],
   }
 }

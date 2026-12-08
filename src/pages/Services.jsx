@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import Seo from '../components/Seo'
 import { useInView } from '../hooks/useInView'
-import { services } from '../data/services'
+import { services, servicePath } from '../data/services'
 import { getClip } from '../data/videos'
 import { VideoCard } from '../components/Video'
 import { useVideoLightbox } from '../hooks/useVideoLightbox'
@@ -19,7 +19,8 @@ function SectionLabel({ children }) {
   return <p className="text-xs tracking-[0.25em] uppercase font-medium mb-6" style={{ color: 'var(--accent)' }}>{children}</p>
 }
 
-function ServiceRow({ title, subtitle, description, features, image, reverse, index }) {
+function ServiceRow({ slug, title, subtitle, description, features, image, reverse, booking }) {
+  const to = servicePath({ slug })
   const [ref, inView] = useInView()
   return (
     <div ref={ref} className={`grid grid-cols-1 lg:grid-cols-2 gap-16 items-center py-20 border-b last:border-0 ${reverse ? 'lg:grid-flow-dense' : ''}`}
@@ -27,13 +28,17 @@ function ServiceRow({ title, subtitle, description, features, image, reverse, in
       {/* Image */}
       <div className={`${reverse ? 'lg:col-start-2' : ''} reveal-scale ${inView ? 'in-view' : ''} overflow-hidden rounded-3xl img-shine`}
         style={{ aspectRatio: '4/3' }}>
-        <img src={image} alt={title} className="w-full h-full object-cover hover:scale-105 transition-transform duration-700 ease-spring" loading="lazy" />
+        <Link to={to} aria-label={`${title}: learn more`} className="block w-full h-full">
+          <img src={image} alt={title} className="w-full h-full object-cover hover:scale-105 transition-transform duration-700 ease-spring" loading="lazy" />
+        </Link>
       </div>
 
       {/* Text */}
       <div className={`${reverse ? 'lg:col-start-1 lg:row-start-1' : ''} reveal ${inView ? 'in-view' : ''} delay-200`}>
         <SectionLabel>{subtitle}</SectionLabel>
-        <h2 className="font-display text-5xl sm:text-6xl mb-6 leading-tight" style={{ color: 'var(--text-1)' }}>{title}</h2>
+        <h2 className="font-display text-5xl sm:text-6xl mb-6 leading-tight" style={{ color: 'var(--text-1)' }}>
+          <Link to={to} className="hover:opacity-80 transition-opacity">{title}</Link>
+        </h2>
         <p className="text-sm leading-relaxed mb-8" style={{ color: 'var(--text-2)' }}>{description}</p>
         <ul className="space-y-3 mb-10">
           {features.map((f) => (
@@ -43,14 +48,20 @@ function ServiceRow({ title, subtitle, description, features, image, reverse, in
             </li>
           ))}
         </ul>
-        <Link to="/contact"
-          className="inline-flex items-center gap-3 px-7 py-4 rounded-full text-white text-sm font-semibold tracking-wide transition-all duration-300 hover:scale-105 active:scale-95"
-          style={{ background: 'var(--accent)' }}>
-          Book This Service
-          <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-          </svg>
-        </Link>
+        <div className="flex flex-wrap items-center gap-6">
+          <Link to={`/contact?service=${encodeURIComponent(booking)}`}
+            className="inline-flex items-center gap-3 px-7 py-4 rounded-full text-white text-sm font-semibold tracking-wide transition-all duration-300 hover:scale-105 active:scale-95"
+            style={{ background: 'var(--accent)' }}>
+            Book This Service
+            <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </Link>
+          <Link to={to} className="inline-flex items-center gap-2 text-sm font-medium tracking-wide group" style={{ color: 'var(--accent)' }}>
+            More about {title.toLowerCase()}
+            <span className="group-hover:translate-x-1 transition-transform duration-200" aria-hidden="true">→</span>
+          </Link>
+        </div>
       </div>
     </div>
   )
@@ -92,7 +103,7 @@ export default function Services() {
       {/* ── SERVICE ROWS ──────────────────────────────────────────── */}
       <section className="py-8" style={{ background: 'var(--bg-elevated)' }}>
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
-          {services.map((s, i) => <ServiceRow key={s.title} {...s} index={i} />)}
+          {services.map((s) => <ServiceRow key={s.slug} {...s} />)}
         </div>
       </section>
 

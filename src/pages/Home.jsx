@@ -39,27 +39,27 @@ function StatCard({ value, label, delay }) {
 }
 
 // ─── Service preview card ────────────────────────────────────────
-function FeaturedServiceCard({ title, subtitle, image, delay }) {
+function FeaturedServiceCard({ title, subtitle, image, to, delay }) {
   const [ref, inView] = useInView()
   return (
-    <div ref={ref} className={`reveal ${inView ? 'in-view' : ''} ${delay} group relative overflow-hidden rounded-2xl img-shine`} style={{ aspectRatio: '3/4' }}>
+    <Link ref={ref} to={to} className={`reveal ${inView ? 'in-view' : ''} ${delay} group relative block overflow-hidden rounded-2xl img-shine`} style={{ aspectRatio: '3/4' }}>
       <img src={image} alt={title} className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-spring" loading="lazy" />
       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
       <div className="absolute bottom-0 left-0 right-0 p-6">
         <p className="text-xs tracking-[0.2em] uppercase mb-2 font-medium" style={{ color: 'var(--accent)' }}>{subtitle}</p>
         <h3 className="font-display text-2xl text-white mb-3">{title}</h3>
-        <Link to="/services" className="inline-flex items-center gap-2 text-white/70 hover:text-white text-xs tracking-widest uppercase font-medium transition-all duration-300 translate-y-2 opacity-0 group-hover:opacity-100 group-hover:translate-y-0">
-          Explore <span>→</span>
-        </Link>
+        <span className="inline-flex items-center gap-2 text-white/80 text-xs tracking-widest uppercase font-medium transition-all duration-300 lg:translate-y-2 lg:opacity-0 group-hover:opacity-100 group-hover:translate-y-0">
+          Explore <span aria-hidden="true">→</span>
+        </span>
       </div>
-    </div>
+    </Link>
   )
 }
 
 const featuredServices = [
-  { title: 'Manicures', subtitle: 'Beauty Bliss', image: '/images/gold-charm-nude-nails-02.webp' },
-  { title: 'Pedicures', subtitle: 'Glamour Touch', image: '/images/4.webp' },
-  { title: 'Acrylic Nails', subtitle: 'Luxury Extensions', image: '/images/red-french-tip-chrome-05.webp' },
+  { title: 'Manicures', subtitle: 'Beauty Bliss', image: '/images/gold-charm-nude-nails-02.webp', to: '/services/manicures' },
+  { title: 'Pedicures', subtitle: 'Glamour Touch', image: '/images/4.webp', to: '/services/pedicures' },
+  { title: 'Acrylic Nails', subtitle: 'Luxury Extensions', image: '/images/red-french-tip-chrome-05.webp', to: '/services/acrylic-nails' },
 ]
 
 // ─── Gallery preview ─────────────────────────────────────────────
