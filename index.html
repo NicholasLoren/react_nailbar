@@ -7,13 +7,25 @@
     <link rel="apple-touch-icon" href="/images/nailbar_logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#c49a8a" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="geo.region" content="UG-C" />
+    <meta name="geo.placename" content="Kampala" />
+    <meta name="geo.position" content="0.3384357;32.5850633" />
+    <meta name="ICBM" content="0.3384357, 32.5850633" />
+    <!-- Apply saved / system dark mode before first paint (pages are prerendered in light mode) -->
+    <script>
+      try {
+        var d = localStorage.getItem('darkMode');
+        if (d === 'true' || (d === null && matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    </script>
     <title>The Nail Bar UG | Luxury Nail Salon in Kampala</title>
     <meta name="description" content="Experience luxury nail care at The Nail Bar UG. Professional manicures, pedicures, acrylic nails, gel nails, lash extensions, and eyebrow shaping in Kampala, Uganda." />
     <link rel="canonical" href="https://thenailbarug.com/" />
 
-    <!-- Open Graph / social share fallback (this is a client-rendered SPA, so
-         crawlers that don't execute JS — WhatsApp, Facebook, iMessage, Slack —
-         only ever see these static tags, not react-helmet-async's per-route ones) -->
+    <!-- Open Graph / social share. scripts/prerender.mjs rewrites these per route. -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://thenailbarug.com/" />
     <meta property="og:title" content="The Nail Bar UG | Luxury Nail Salon in Kampala" />

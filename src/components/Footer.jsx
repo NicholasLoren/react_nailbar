@@ -1,15 +1,16 @@
+import { useSyncExternalStore } from 'react'
 import { Link } from 'react-router-dom'
 
 const instagramImages = [
-  '/images/gold-charm-nude-nails-01.jpg',
-  '/images/gold-charm-nude-nails-social.jpg',
-  '/images/red-french-tip-chrome-05.jpg',
-  '/images/red-stiletto-3d-flower-nails.jpg',
-  '/images/white-french-3d-flower-03.jpg',
-  '/images/burgundy-pink-floral-nails.jpg',
-  '/images/green-gold-chrome-nails.jpg',
-  '/images/white-glitter-french-ombre-02.jpg',
-  '/images/french-white-gold-floral-02.jpg',
+  '/images/gold-charm-nude-nails-01.webp',
+  '/images/gold-charm-nude-nails-social.webp',
+  '/images/red-french-tip-chrome-05.webp',
+  '/images/red-stiletto-3d-flower-nails.webp',
+  '/images/white-french-3d-flower-03.webp',
+  '/images/burgundy-pink-floral-nails.webp',
+  '/images/green-gold-chrome-nails.webp',
+  '/images/white-glitter-french-ombre-02.webp',
+  '/images/french-white-gold-floral-02.webp',
 ]
 const quickLinks = [
   { to: '/', label: 'Home' },
@@ -49,7 +50,13 @@ const socials = [
   },
 ]
 
+const noopSubscribe = () => () => {}
+
 export default function Footer() {
+  // Prerendered HTML carries the build year; React swaps in the visitor's
+  // current year right after hydration (no mismatch error).
+  const year = useSyncExternalStore(noopSubscribe, () => new Date().getFullYear(), () => __BUILD_YEAR__)
+
   return (
     <footer style={{ background: 'var(--bg-elevated)', borderTop: '1px solid var(--border)' }}>
       <div className="max-w-7xl mx-auto px-6 lg:px-12 py-20">
@@ -58,7 +65,7 @@ export default function Footer() {
           {/* Brand */}
           <div className="lg:col-span-2">
             <div className="flex items-center gap-3 mb-5">
-              <img src="/images/nailbar_logo.png" alt="The Nail Bar UG" className="h-9 w-auto" />
+              <img src="/images/nailbar_logo.webp" alt="The Nail Bar UG" className="h-9 w-auto" />
               <span className="font-display text-xl tracking-wide" style={{ color: 'var(--text-1)' }}>
                 The Nail Bar <em className="not-italic text-gradient">UG</em>
               </span>
@@ -110,7 +117,7 @@ export default function Footer() {
               <li className="leading-relaxed">The Cube, First Floor<br />Kampala, Uganda</li>
               <li><a href="tel:+256772054361" className="hover:opacity-70 transition-opacity">+256 772 054 361</a></li>
               <li><a href="mailto:info@thenailbarug.com" className="hover:opacity-70 transition-opacity">info@thenailbarug.com</a></li>
-              <li style={{ color: 'var(--text-3)' }}>Mon – Sun · 9 AM – 8 PM</li>
+              <li style={{ color: 'var(--text-3)' }}>Mon – Sat · 9 AM – 9 PM<br />Sun · 9 AM – 7 PM</li>
             </ul>
           </div>
         </div>
@@ -120,7 +127,7 @@ export default function Footer() {
       <div style={{ borderTop: '1px solid var(--border)' }}>
         <div className="max-w-7xl mx-auto px-6 lg:px-12 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-xs" style={{ color: 'var(--text-3)' }}>
-            © {new Date().getFullYear()} The Nail Bar UG. All rights reserved.
+            © {year} The Nail Bar UG. All rights reserved.
           </p>
           <div className="flex items-center gap-5">
             {socials.map(({ href, label, icon }) => (

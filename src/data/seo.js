@@ -1,4 +1,8 @@
+import { services } from './services.js'
+import { videoClips, getClip } from './videos.js'
+
 export const SITE_URL = 'https://thenailbarug.com'
+export const SITE_NAME = 'The Nail Bar UG'
 export const DEFAULT_IMAGE = `${SITE_URL}/images/gold-charm-nude-nails-01.jpg`
 
 export const pageLabels = {
@@ -40,7 +44,7 @@ export const pageSeo = {
   '/contact': {
     title: 'Book an Appointment',
     description:
-      'Book your nail appointment at The Nail Bar UG in Kampala. Call +256 772 054 361 or fill out our online form. Open 7 days a week, 9 AM – 8 PM.',
+      'Book your nail appointment at The Nail Bar UG in Kampala. Call +256 772 054 361 or fill out our online form. Open 7 days: Mon–Sat 9 AM – 9 PM, Sun 9 AM – 7 PM.',
     imageAlt: 'Book an appointment at The Nail Bar UG, Kampala',
   },
 }
@@ -59,5 +63,122 @@ export function getBreadcrumbSchema(path, title) {
         ? [{ '@type': 'ListItem', position: 2, name: pageLabels[path] || title, item: `${SITE_URL}${path}` }]
         : []),
     ],
+  }
+}
+
+// ── Structured data ─────────────────────────────────────────────────────────
+// Baked into every page's static HTML by scripts/prerender.mjs, so crawlers
+// see it without running JavaScript. The WebSite node is what makes Google
+// show "The Nail Bar UG" as the site name instead of the bare domain.
+const BUSINESS_ID = `${SITE_URL}/#business`
+const WEBSITE_ID = `${SITE_URL}/#website`
+
+export const siteSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': WEBSITE_ID,
+      url: `${SITE_URL}/`,
+      name: SITE_NAME,
+      alternateName: ['The Nail Bar', 'Nail Bar UG', 'thenailbarug.com'],
+      inLanguage: 'en-UG',
+      publisher: { '@id': BUSINESS_ID },
+    },
+    {
+      '@type': 'NailSalon',
+      '@id': BUSINESS_ID,
+      name: SITE_NAME,
+      url: `${SITE_URL}/`,
+      logo: `${SITE_URL}/images/nailbar_logo.png`,
+      image: [`${SITE_URL}/images/gold-charm-nude-nails-01.jpg`, `${SITE_URL}/images/5.jpg`],
+      description:
+        "Kampala's premier nail salon offering luxury manicures, pedicures, acrylic nails, gel nails, lash extensions, and eyebrow shaping at The Cube, First Floor.",
+      telephone: '+256772054361',
+      email: 'info@thenailbarug.com',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'The Cube, First Floor',
+        addressLocality: 'Kampala',
+        addressCountry: 'UG',
+      },
+      geo: { '@type': 'GeoCoordinates', latitude: 0.3384357, longitude: 32.5850633 },
+      hasMap: 'https://www.google.com/maps?q=0.3384357,32.5850633',
+      openingHoursSpecification: [
+        {
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+          opens: '09:00',
+          closes: '21:00',
+        },
+        {
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: 'Sunday',
+          opens: '09:00',
+          closes: '19:00',
+        },
+      ],
+      priceRange: '$$',
+      currenciesAccepted: 'UGX',
+      paymentAccepted: 'Cash, Mobile Money',
+      areaServed: { '@type': 'City', name: 'Kampala' },
+      sameAs: ['https://www.instagram.com/the_nail_bar_ug', 'https://www.tiktok.com/@thenailbarug1'],
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Nail & Beauty Services',
+        itemListElement: services.map((s) => ({
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: s.title,
+            description: s.description,
+            url: `${SITE_URL}/services`,
+          },
+        })),
+      },
+    },
+  ],
+}
+
+// One WebPage node per route, tied to the WebSite/business above.
+export function getPageSchema(path, meta) {
+  const url = `${SITE_URL}${path === '/' ? '/' : path}`
+  return {
+    '@context': 'https://schema.org',
+    '@type': path === '/contact' ? 'ContactPage' : path === '/about' ? 'AboutPage' : path === '/gallery' ? 'CollectionPage' : 'WebPage',
+    '@id': `${url}#webpage`,
+    url,
+    name: getFullTitle(meta.title),
+    description: meta.description,
+    isPartOf: { '@id': WEBSITE_ID },
+    about: { '@id': BUSINESS_ID },
+    primaryImageOfPage: meta.image || DEFAULT_IMAGE,
+    inLanguage: 'en-UG',
+  }
+}
+
+// ── Videos ──────────────────────────────────────────────────────────────────
+// Which clips each page shows, so their VideoObject markup sits on that page.
+const pageVideos = {
+  '/': ['manicure-pedicure-process', 'red-french-almond-nails', 'burgundy-marble-gold-nails'],
+  '/services': ['milky-french-manicure', 'manicure-pedicure-process', 'red-french-almond-nails', 'burgundy-marble-gold-nails'],
+  '/gallery': videoClips.map((c) => c.slug),
+}
+
+export function getVideoSchema(path) {
+  const slugs = pageVideos[path]
+  if (!slugs) return null
+  return {
+    '@context': 'https://schema.org',
+    '@graph': slugs.map(getClip).map((c) => ({
+      '@type': 'VideoObject',
+      name: c.title,
+      description: c.description,
+      thumbnailUrl: `${SITE_URL}${c.poster}`,
+      contentUrl: `${SITE_URL}${c.src}`,
+      uploadDate: `${c.uploadDate}T09:00:00+03:00`,
+      duration: `PT${c.seconds}S`,
+      publisher: { '@id': BUSINESS_ID },
+    })),
   }
 }

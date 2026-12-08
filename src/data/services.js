@@ -11,7 +11,7 @@ export const services = [
       'Premium polish application',
       'Nail art options',
     ],
-    image: '/images/french-white-gold-floral-02.jpg',
+    image: '/images/french-white-gold-floral-02.webp',
     reverse: false,
   },
   {
@@ -27,7 +27,7 @@ export const services = [
       'Hot towel treatment',
       'Polish application',
     ],
-    image: '/images/42.jpg',
+    image: '/images/42.webp',
     reverse: true,
   },
   {
@@ -42,7 +42,7 @@ export const services = [
       'Nail art designs',
       'Long-lasting results',
     ],
-    image: '/images/red-french-tip-chrome-03.jpg',
+    image: '/images/red-french-tip-chrome-03.webp',
     reverse: false,
   },
   {
@@ -57,7 +57,7 @@ export const services = [
       'Damage protection',
       'Professional application',
     ],
-    image: '/images/white-french-3d-flower-02.jpg',
+    image: '/images/white-french-3d-flower-02.webp',
     reverse: true,
   },
   {
@@ -72,7 +72,7 @@ export const services = [
       'Quick application',
       'Perfect for busy lifestyles',
     ],
-    image: '/images/red-french-tip-chrome-04.jpg',
+    image: '/images/red-french-tip-chrome-04.webp',
     reverse: false,
   },
   {
@@ -87,7 +87,7 @@ export const services = [
       'Smooth transitions',
       'Instagram-worthy results',
     ],
-    image: '/images/white-glitter-french-ombre-02.jpg',
+    image: '/images/white-glitter-french-ombre-02.webp',
     reverse: true,
   },
 ]

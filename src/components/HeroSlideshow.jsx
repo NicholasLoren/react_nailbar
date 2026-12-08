@@ -1,16 +1,16 @@
 import { useState, useEffect, useRef } from 'react'
 
 const images = [
-  '/images/gold-charm-nude-nails-01.jpg',
-  '/images/red-french-tip-chrome-01.jpg',
-  '/images/white-glitter-french-ombre-01.jpg',
-  '/images/burgundy-pink-floral-nails.jpg',
-  '/images/green-gold-chrome-nails.jpg',
-  '/images/red-stiletto-3d-flower-nails.jpg',
-  '/images/french-white-gold-floral-01.jpg',
-  '/images/nude-gold-outline-heart-nails.jpg',
-  '/images/blush-pink-dotted-ombre-nails.jpg',
-  '/images/white-french-3d-flower-01.jpg',
+  '/images/gold-charm-nude-nails-01.webp',
+  '/images/red-french-tip-chrome-01.webp',
+  '/images/white-glitter-french-ombre-01.webp',
+  '/images/burgundy-pink-floral-nails.webp',
+  '/images/green-gold-chrome-nails.webp',
+  '/images/red-stiletto-3d-flower-nails.webp',
+  '/images/french-white-gold-floral-01.webp',
+  '/images/nude-gold-outline-heart-nails.webp',
+  '/images/blush-pink-dotted-ombre-nails.webp',
+  '/images/white-french-3d-flower-01.webp',
 ]
 const AUTOPLAY_MS = 5000
 const SWIPE_THRESHOLD = 60

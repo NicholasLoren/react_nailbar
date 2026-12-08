@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useSyncExternalStore } from 'react'
 import Seo from '../components/Seo'
 import emailjs from '@emailjs/browser'
 import { useInView } from '../hooks/useInView'
@@ -10,7 +10,8 @@ const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || 'YOUR_PUBL
 
 const serviceOptions = ['Manicure','Pedicure','Acrylic Nails','Artificial Nails','Gel Builder Nails','Ombre Nails','Eyelashes','Eyebrow Shaping','Consultation']
 const timeOptions = ['9:00 AM','10:00 AM','11:00 AM','12:00 PM','1:00 PM','2:00 PM','3:00 PM','4:00 PM','5:00 PM','6:00 PM','7:00 PM','8:00 PM']
-const todayDate = new Date().toISOString().split('T')[0]
+const noopSubscribe = () => () => {}
+const getToday = () => new Date().toISOString().split('T')[0]
 const initialForm = { name: '', email: '', phone: '', service: '', date: '', time: '', message: '' }
 
 const contactInfo = [
@@ -28,7 +29,7 @@ const contactInfo = [
   },
   {
     icon: <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}><path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>,
-    label: 'Hours', value: 'Mon – Sun · 9:00 AM – 8:00 PM',
+    label: 'Hours', value: 'Mon – Sat · 9:00 AM – 9:00 PM\nSun · 9:00 AM – 7:00 PM',
   },
 ]
 
@@ -36,6 +37,9 @@ export default function Contact() {
   const [form, setForm] = useState(initialForm)
   const [honeypot, setHoneypot] = useState('')
   const [status, setStatus] = useState('idle')
+  // Empty in the prerendered HTML (no stale build date); the visitor's
+  // today is filled in right after hydration.
+  const todayDate = useSyncExternalStore(noopSubscribe, getToday, () => '')
   const [errorMsg, setErrorMsg] = useState('')
   const [heroRef, heroInView] = useInView()
   const [formRef, formInView] = useInView()
@@ -202,7 +206,7 @@ export default function Contact() {
 
                       <div>
                         <label htmlFor="date" className="block text-xs font-medium tracking-wide mb-2 uppercase" style={labelStyle}>Preferred Date</label>
-                        <input id="date" name="date" type="date" min={todayDate} className={field} style={fieldStyle} value={form.date} onChange={handleChange} />
+                        <input id="date" name="date" type="date" min={todayDate || undefined} className={field} style={fieldStyle} value={form.date} onChange={handleChange} />
                       </div>
 
                       <div>

@@ -50,7 +50,7 @@ export default function Navigation({ darkMode, setDarkMode }) {
           {/* Logo */}
           <Link to="/" className="flex items-center gap-3 group shrink-0">
             <img
-              src="/images/nailbar_logo.png"
+              src="/images/nailbar_logo.webp"
               alt="The Nail Bar UG"
               className="h-9 w-auto object-contain group-hover:scale-105 transition-transform duration-300"
             />

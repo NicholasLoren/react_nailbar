@@ -83,8 +83,8 @@ export default function About() {
             </Link>
           </div>
           <div className="grid grid-cols-2 gap-3">
-            <img src="/images/5.jpg" alt="Our story" className="rounded-2xl w-full h-72 object-cover" loading="lazy" />
-            <img src="/images/7.jpg" alt="Our craft" className="rounded-2xl w-full h-72 object-cover mt-12" loading="lazy" />
+            <img src="/images/5.webp" alt="The Nail Bar UG salon entrance at The Cube, Kampala" className="rounded-2xl w-full h-72 object-cover" loading="lazy" />
+            <img src="/images/7.webp" alt="The Nail Bar UG nail technician team" className="rounded-2xl w-full h-72 object-cover mt-12" loading="lazy" />
           </div>
         </div>
       </section>

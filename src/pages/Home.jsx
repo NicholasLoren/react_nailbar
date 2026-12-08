@@ -3,6 +3,9 @@ import HeroSlideshow from '../components/HeroSlideshow'
 import Seo from '../components/Seo'
 import { useInView } from '../hooks/useInView'
 import { galleryItems } from '../data/gallery'
+import { getClip } from '../data/videos'
+import { FeatureReel, VideoCard } from '../components/Video'
+import { useVideoLightbox } from '../hooks/useVideoLightbox'
 import { pageSeo } from '../data/seo'
 
 // ─── Marquee strip ───────────────────────────────────────────────
@@ -54,21 +57,27 @@ function FeaturedServiceCard({ title, subtitle, image, delay }) {
 }
 
 const featuredServices = [
-  { title: 'Manicures', subtitle: 'Beauty Bliss', image: '/images/gold-charm-nude-nails-02.jpg' },
-  { title: 'Pedicures', subtitle: 'Glamour Touch', image: '/images/4.jpg' },
-  { title: 'Acrylic Nails', subtitle: 'Luxury Extensions', image: '/images/red-french-tip-chrome-05.jpg' },
+  { title: 'Manicures', subtitle: 'Beauty Bliss', image: '/images/gold-charm-nude-nails-02.webp' },
+  { title: 'Pedicures', subtitle: 'Glamour Touch', image: '/images/4.webp' },
+  { title: 'Acrylic Nails', subtitle: 'Luxury Extensions', image: '/images/red-french-tip-chrome-05.webp' },
 ]
 
 // ─── Gallery preview ─────────────────────────────────────────────
+// Featured reel in the middle, a clip either side (tap to watch with sound)
+const featureClip = getClip('manicure-pedicure-process')
+const sideClips = [getClip('red-french-almond-nails'), getClip('burgundy-marble-gold-nails')]
+
 const galleryPreview = [
-  '/images/gold-charm-nude-nails-03.jpg', '/images/white-french-3d-flower-03.jpg', '/images/gold-charm-nude-nails-04.jpg',
-  '/images/red-stiletto-3d-flower-nails.jpg', '/images/gold-charm-nude-nails-05.jpg', '/images/gold-charm-nude-nails-social.jpg',
+  '/images/orange-pink-aura-nails-02.webp', '/images/teal-white-swirl-nails-02.webp', '/images/pink-french-red-floral-nails-02.webp',
+  '/images/pastel-tropical-floral-nails-02.webp', '/images/white-french-daisy-nails-01.webp', '/images/black-white-swirl-stiletto-nails-02.webp',
 ]
 
 export default function Home() {
   const [storyRef, storyInView] = useInView()
   const [statsRef, statsInView] = useInView()
   const [galleryRef, galleryInView] = useInView()
+  const [reelsRef, reelsInView] = useInView()
+  const [openVideo, videoLightbox] = useVideoLightbox(sideClips)
   const [ctaRef, ctaInView] = useInView()
 
   return (
@@ -186,10 +195,10 @@ export default function Home() {
             {/* Image collage */}
             <div className={`reveal-left ${storyInView ? 'in-view' : ''} relative`}>
               <div className="grid grid-cols-2 gap-3">
-                <img src="/images/5.jpg" alt="Our story" className="rounded-2xl w-full h-64 object-cover" loading="lazy" />
-                <img src="/images/7.jpg" alt="Our craft" className="rounded-2xl w-full h-64 object-cover mt-10" loading="lazy" />
-                <img src="/images/31.jpg" alt="Our quality" className="rounded-2xl w-full h-48 object-cover" loading="lazy" />
-                <img src="/images/42.jpg" alt="Our team" className="rounded-2xl w-full h-48 object-cover mt-6" loading="lazy" />
+                <img src="/images/5.webp" alt="The Nail Bar UG salon entrance at The Cube, Kampala" className="rounded-2xl w-full h-64 object-cover" loading="lazy" />
+                <img src="/images/7.webp" alt="The Nail Bar UG nail technician team" className="rounded-2xl w-full h-64 object-cover mt-10" loading="lazy" />
+                <img src="/images/31.webp" alt="Pink gel manicure with gold foil accents" className="rounded-2xl w-full h-48 object-cover" loading="lazy" />
+                <img src="/images/42.webp" alt="Nail technician giving a pedicure at The Nail Bar UG" className="rounded-2xl w-full h-48 object-cover mt-6" loading="lazy" />
               </div>
               {/* Decorative label */}
               <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 glass rounded-2xl px-6 py-4 text-center shadow-xl w-44">
@@ -223,6 +232,64 @@ export default function Home() {
             </div>
           </div>
         </div>
+      </section>
+
+      {/* ── WATCH US WORK ─────────────────────────────────────────── */}
+      <section className="py-32 overflow-hidden" style={{ background: 'var(--bg-muted)' }}>
+        <div ref={reelsRef} className="max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-20 items-center">
+          {/* Text */}
+          <div className={`reveal-left ${reelsInView ? 'in-view' : ''}`}>
+            <p className="text-xs tracking-[0.25em] uppercase font-medium mb-6" style={{ color: 'var(--accent)' }}>Watch Us Work</p>
+            <h2 className="font-display text-5xl sm:text-6xl mb-8 leading-tight" style={{ color: 'var(--text-1)' }}>
+              Artistry,<br /><em className="text-gradient not-italic">Up Close</em>
+            </h2>
+            <p className="text-sm leading-relaxed mb-8 max-w-md" style={{ color: 'var(--text-2)' }}>
+              Step inside our Kampala studio. From careful cuticle work and shaping to the final glossy coat,
+              every set is finished by hand with the same attention to detail. Turn the sound on and see for yourself.
+            </p>
+            <ul className="space-y-3 mb-10 text-sm" style={{ color: 'var(--text-2)' }}>
+              {['Hygienic, sterilised tools for every client', 'Manicures, pedicures, acrylics & custom nail art', 'Walk-ins welcome, open 7 days a week'].map((t) => (
+                <li key={t} className="flex items-center gap-3">
+                  <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: 'var(--accent)' }} />
+                  {t}
+                </li>
+              ))}
+            </ul>
+            <div className="flex flex-wrap gap-4">
+              <Link
+                to="/contact"
+                className="inline-flex items-center gap-3 px-7 py-4 rounded-full text-sm font-semibold tracking-wide text-white transition-all duration-300 hover:scale-105 hover:shadow-lg active:scale-95"
+                style={{ background: 'var(--accent)', boxShadow: '0 8px 30px rgba(196,154,138,0.35)' }}
+              >
+                Book Your Set
+              </Link>
+              <Link
+                to="/gallery#videos"
+                className="inline-flex items-center gap-3 px-7 py-4 rounded-full border text-sm font-semibold tracking-wide transition-all duration-300 hover:scale-105 active:scale-95"
+                style={{ borderColor: 'var(--accent)', color: 'var(--accent)' }}
+              >
+                More Videos
+                <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </Link>
+            </div>
+          </div>
+
+          {/* Reels: featured centre clip flanked by two smaller ones */}
+          <div className={`reveal-right ${reelsInView ? 'in-view' : ''} flex items-center justify-center gap-3 sm:gap-5`}>
+            <div className="w-[27%] translate-y-10">
+              <VideoCard clip={sideClips[0]} onClick={() => openVideo(0)} compact />
+            </div>
+            <div className="w-[44%] max-w-[300px]">
+              <FeatureReel clip={featureClip} />
+            </div>
+            <div className="w-[27%] -translate-y-10">
+              <VideoCard clip={sideClips[1]} index={1} onClick={() => openVideo(1)} compact />
+            </div>
+          </div>
+        </div>
+        {videoLightbox}
       </section>
 
       {/* ── GALLERY PREVIEW ───────────────────────────────────────── */}

@@ -1,26 +1,19 @@
 import { Link } from 'react-router-dom'
-import { Helmet } from 'react-helmet-async'
 import Seo from '../components/Seo'
 import { useInView } from '../hooks/useInView'
 import { services } from '../data/services'
+import { getClip } from '../data/videos'
+import { VideoCard } from '../components/Video'
+import { useVideoLightbox } from '../hooks/useVideoLightbox'
 import { pageSeo } from '../data/seo'
 
-const servicesSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'ItemList',
-  itemListElement: services.map((s, i) => ({
-    '@type': 'ListItem',
-    position: i + 1,
-    item: {
-      '@type': 'Service',
-      name: s.title,
-      description: s.description,
-      provider: { '@type': 'NailSalon', name: 'The Nail Bar UG' },
-      areaServed: { '@type': 'City', name: 'Kampala' },
-      image: `https://thenailbarug.com${s.image}`,
-    },
-  })),
-}
+// One clip per kind of service, shown under the service list
+const actionClips = [
+  getClip('milky-french-manicure'),
+  getClip('manicure-pedicure-process'),
+  getClip('red-french-almond-nails'),
+  getClip('burgundy-marble-gold-nails'),
+]
 
 function SectionLabel({ children }) {
   return <p className="text-xs tracking-[0.25em] uppercase font-medium mb-6" style={{ color: 'var(--accent)' }}>{children}</p>
@@ -70,15 +63,13 @@ const pricingFeatures = [
 ]
 
 export default function Services() {
+  const [openVideo, videoLightbox] = useVideoLightbox(actionClips)
   const [heroRef, heroInView] = useInView()
   const [pricingRef, pricingInView] = useInView()
 
   return (
     <>
       <Seo path="/services" {...pageSeo['/services']} />
-      <Helmet>
-        <script type="application/ld+json">{JSON.stringify(servicesSchema)}</script>
-      </Helmet>
 
       {/* ── HERO ──────────────────────────────────────────────────── */}
       <section className="relative pt-40 pb-20 overflow-hidden" style={{ background: 'var(--bg)' }}>
@@ -103,6 +94,31 @@ export default function Services() {
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
           {services.map((s, i) => <ServiceRow key={s.title} {...s} index={i} />)}
         </div>
+      </section>
+
+      {/* ── SEE IT IN ACTION ───────────────────────────────────────── */}
+      <section className="py-28" style={{ background: 'var(--bg)' }}>
+        <div className="max-w-6xl mx-auto px-6 lg:px-12">
+          <div className="text-center mb-14">
+            <SectionLabel>See It in Action</SectionLabel>
+            <h2 className="font-display text-4xl sm:text-5xl mb-4" style={{ color: 'var(--text-1)' }}>Watch Our Technicians Work</h2>
+            <p className="text-sm max-w-md mx-auto" style={{ color: 'var(--text-2)' }}>
+              Real clients, real results. Tap any clip to watch it with sound.
+            </p>
+          </div>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            {actionClips.map((clip, i) => (
+              <VideoCard key={clip.slug} clip={clip} index={i} onClick={() => openVideo(i)} />
+            ))}
+          </div>
+          <div className="text-center mt-12">
+            <Link to="/gallery#videos" className="inline-flex items-center gap-3 text-sm font-medium tracking-wide group" style={{ color: 'var(--accent)' }}>
+              See all our videos
+              <span className="group-hover:translate-x-1 transition-transform duration-200">→</span>
+            </Link>
+          </div>
+        </div>
+        {videoLightbox}
       </section>
 
       {/* ── CTA ───────────────────────────────────────────────────── */}
