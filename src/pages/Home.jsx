@@ -58,7 +58,7 @@ function FeaturedServiceCard({ title, subtitle, image, to, delay }) {
 
 const featuredServices = [
   { title: 'Manicures', subtitle: 'Beauty Bliss', image: '/images/gold-charm-nude-nails-02.webp', to: '/services/manicures' },
-  { title: 'Pedicures', subtitle: 'Glamour Touch', image: '/images/4.webp', to: '/services/pedicures' },
+  { title: 'Pedicures', subtitle: 'Glamour Touch', image: '/images/42.webp', to: '/services/pedicures' },
   { title: 'Acrylic Nails', subtitle: 'Luxury Extensions', image: '/images/red-french-tip-chrome-05.webp', to: '/services/acrylic-nails' },
 ]
 
@@ -156,8 +156,8 @@ export default function Home() {
         </div>
 
         {/* Scroll hint */}
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 hero-text-3">
-          <p className="text-[10px] tracking-[0.3em] uppercase" style={{ color: 'var(--text-3)' }}>Scroll</p>
+        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden xl:flex flex-col items-center gap-2 hero-text-3">
+          <p className="text-[11px] tracking-[0.3em] uppercase" style={{ color: 'var(--text-3)' }}>Scroll</p>
           <div className="w-px h-12 overflow-hidden" style={{ background: 'var(--border)' }}>
             <div className="w-full h-1/2 animate-bounce" style={{ background: 'var(--accent)' }} />
           </div>

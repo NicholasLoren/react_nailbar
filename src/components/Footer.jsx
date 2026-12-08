@@ -145,7 +145,7 @@ export default function Footer() {
           <p className="text-xs" style={{ color: 'var(--text-3)' }}>
             © {year} The Nail Bar UG. All rights reserved.
           </p>
-          <div className="flex items-center gap-5">
+          <div className="flex items-center gap-1">
             {socials.map(({ href, label, icon }) => (
               <a
                 key={label}
@@ -153,7 +153,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={label}
-                className="transition-colors duration-200 hover:opacity-60"
+                className="p-2.5 rounded-full transition-colors duration-200 hover:opacity-60"
                 style={{ color: 'var(--text-3)' }}
               >
                 {icon}

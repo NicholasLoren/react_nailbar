@@ -96,11 +96,10 @@ export const services = [
         ['Scrub & massage', 'Epsom salt exfoliation, foot massage and a hot towel wrap.'],
         ['Polish', 'Your choice of colour or toe art, finished with a top coat.'],
       ],
-      gallery: [
-        { src: '/images/42.webp', alt: 'Nail technician giving a pedicure at The Nail Bar UG' },
-        { src: '/images/4.webp', alt: 'Luxury pedicure treatment at The Nail Bar UG, Kampala' },
-        { src: '/images/10.webp', alt: 'Summer toe nail art pedicure' },
-      ],
+      // Only one real pedicure photo so far: it's the hero, and "Our Work"
+      // shows the salon video on its own until more pedicure photos exist.
+      hero: { src: '/images/42.webp', alt: 'Nail technician giving a pedicure at The Nail Bar UG' },
+      gallery: [],
       video: 'manicure-pedicure-process',
       faqs: [
         ['What is included in a pedicure?',
@@ -330,7 +329,107 @@ export const services = [
       ],
     },
   },
+  {
+    slug: 'lash-extensions',
+    title: 'Lash Extensions',
+    subtitle: 'Captivating Eyes',
+    booking: 'Eyelashes',
+    description:
+      'Wake up with lashes that are already done. Lash extensions add length, curl and fullness to your natural lashes, so your eyes look defined without mascara.',
+    features: [
+      'Lash consultation',
+      'Natural to full, glamorous looks',
+      'Extensions applied to your natural lashes',
+      'Comfortable, relaxing appointment',
+      'Aftercare advice',
+    ],
+    image: '/images/5.webp',
+    reverse: false,
+    page: {
+      seoTitle: 'Lash Extensions in Kampala',
+      metaDescription:
+        'Eyelash extensions in Kampala at The Nail Bar UG, The Cube. Natural to glamorous looks that add length, curl and fullness. Open 7 days, walk-ins welcome.',
+      h1: 'Lash Extensions in Kampala',
+      intro:
+        'Defined, fluttery lashes every morning, no mascara needed. Lash extensions at The Nail Bar UG add length, curl and fullness to your natural lashes, from a soft everyday look to full glamour.',
+      // No lash photos yet: the hero is the salon front (eyelashes are listed
+      // on the window) and the photo section is skipped until real ones exist.
+      hero: { src: '/images/5.webp', alt: 'The Nail Bar UG salon at The Cube, Kampala, with eyelashes and eyebrows listed on the window' },
+      body: [
+        'Lash extensions are applied to your own natural lashes to make them look longer and fuller. Because the look lasts, your eyes stay defined through workouts, workdays and nights out, without mascara or lash curlers.',
+        'Tell us the look you are after: soft and natural for every day, or fuller and more dramatic for an occasion. Our technician will talk you through the options and recommend a style that suits your eye shape.',
+      ],
+      expect: [
+        ['Consultation', 'We talk through the look you want and what suits your eyes.'],
+        ['Prep', 'Your natural lashes are cleansed so the extensions hold well.'],
+        ['Application', 'Lie back and relax while your extensions are applied.'],
+        ['Aftercare', 'We share simple tips to keep your lashes looking their best.'],
+      ],
+      gallery: [],
+      video: null,
+      faqs: [
+        ['How long do lash extensions last?',
+          'Extensions shed naturally along with your own lashes, so most people come back for a top-up after a few weeks to keep them full.'],
+        ['Do lash extensions damage natural lashes?',
+          'When applied professionally to your natural lashes and cared for properly, they should not. Avoid pulling or picking at them: come in and we will help.'],
+        ['How should I care for my lash extensions?',
+          'Avoid rubbing your eyes and oil-based products around the eyes, and brush them gently. We will give you aftercare advice at your appointment.'],
+        ['How much do lash extensions cost?',
+          `The price depends on the look you choose. We confirm it before we begin, or call ${PHONE} for a quote.`],
+      ],
+    },
+  },
+  {
+    slug: 'eyebrow-shaping',
+    title: 'Eyebrow Shaping',
+    subtitle: 'Frame Your Face',
+    booking: 'Eyebrow Shaping',
+    description:
+      'Well-shaped brows frame your whole face. We tidy and shape your eyebrows to suit your features, for a clean, defined look that still looks like you.',
+    features: [
+      'Brow consultation',
+      'Shape tailored to your face',
+      'Tidy, clean definition',
+      'Natural or more defined finish',
+      'Quick appointment',
+    ],
+    image: '/images/7.webp',
+    reverse: true,
+    page: {
+      seoTitle: 'Eyebrow Shaping in Kampala',
+      metaDescription:
+        'Eyebrow shaping in Kampala at The Nail Bar UG, The Cube. Brows tidied and shaped to suit your face, for a clean, natural or more defined look. Walk-ins welcome.',
+      h1: 'Eyebrow Shaping in Kampala',
+      intro:
+        'The right brow shape lifts and frames your whole face. We tidy and shape your eyebrows to suit your features, so you leave looking polished, defined and still completely you.',
+      hero: { src: '/images/7.webp', alt: 'The Nail Bar UG beauty team at the salon in Kampala' },
+      body: [
+        'Everyone\'s brows are different, so we start by looking at your natural shape and talking about the look you want. Then we tidy and shape them to balance your features, whether you prefer a soft, natural brow or something more defined.',
+        'Eyebrow shaping is a quick appointment that pairs perfectly with a manicure, pedicure or lash extensions, so you can leave fully done in one visit.',
+      ],
+      expect: [
+        ['Consultation', 'We look at your natural brows and the shape you want.'],
+        ['Mapping', 'We plan a shape that balances your features.'],
+        ['Shaping', 'Your brows are tidied and shaped for clean definition.'],
+        ['Finish', 'A final check so both brows look balanced and polished.'],
+      ],
+      gallery: [],
+      video: null,
+      faqs: [
+        ['How often should I get my eyebrows shaped?',
+          'It depends on how fast your brows grow. Many people book a tidy-up every few weeks to keep the shape clean.'],
+        ['Can you fix over-plucked or uneven brows?',
+          'We will shape what you have to look as balanced as possible and advise you on letting areas grow back for a fuller shape over time.'],
+        ['Can I combine brows with other treatments?',
+          'Yes. Brow shaping pairs well with lash extensions, manicures and pedicures. Mention it when you book so we can plan your time.'],
+        ['How much does eyebrow shaping cost?',
+          `We confirm the price before we begin, or call ${PHONE} for a quote.`],
+      ],
+    },
+  },
 ]
 
+// Hero photo: an explicit `page.hero`, else the first gallery photo
+export const getHero = (s) => s.page.hero || s.page.gallery[0]
 export const getService = (slug) => services.find((s) => s.slug === slug)
 export const servicePath = (s) => `/services/${s.slug}`

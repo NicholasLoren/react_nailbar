@@ -119,7 +119,7 @@ export default function Gallery() {
       {/* ── FILTER TABS ───────────────────────────────────────────── */}
       <div className="sticky top-20 z-30 border-b" style={{ background: 'var(--bg-elevated)', borderColor: 'var(--border)' }}>
         <div className="max-w-7xl mx-auto px-6 lg:px-12 py-5 flex gap-2 overflow-x-auto" style={{ scrollbarWidth: 'none' }}>
-          {galleryFilters.map(({ key, label }) => (
+          {galleryFilters.filter(({ key }) => key === 'all' || galleryItems.some((g) => g.category === key)).map(({ key, label }) => (
             <button
               key={key}
               onClick={() => setActiveFilter(key)}

@@ -2,7 +2,7 @@ import { Link, useParams } from 'react-router-dom'
 import Seo from '../components/Seo'
 import { FeatureReel } from '../components/Video'
 import { useInView } from '../hooks/useInView'
-import { services, getService, servicePath } from '../data/services'
+import { services, getService, getHero, servicePath } from '../data/services'
 import { getClip } from '../data/videos'
 import { pageSeo } from '../data/seo'
 import NotFound from './NotFound'
@@ -56,6 +56,9 @@ function ServiceDetail({ svc }) {
   const clip = page.video ? getClip(page.video) : null
   const others = services.filter((s) => s.slug !== svc.slug)
   const fewPhotos = page.gallery.length <= 3
+  const hero = getHero(svc)
+  const hasPhotos = page.gallery.length > 0
+  const hasWork = hasPhotos || clip
 
   const [heroRef, heroInView] = useInView()
   const [aboutRef, aboutInView] = useInView()
@@ -99,7 +102,7 @@ function ServiceDetail({ svc }) {
 
             <div className={`reveal-right ${heroInView ? 'in-view' : ''} relative`}>
               <div className="overflow-hidden rounded-3xl shadow-2xl img-shine" style={{ aspectRatio: '4/5' }}>
-                <img src={page.gallery[0].src} alt={page.gallery[0].alt} className="w-full h-full object-cover" fetchPriority="high" />
+                <img src={hero.src} alt={hero.alt} className="w-full h-full object-cover" fetchPriority="high" />
               </div>
             </div>
           </div>
@@ -163,7 +166,8 @@ function ServiceDetail({ svc }) {
         </div>
       </section>
 
-      {/* ── OUR WORK ──────────────────────────────────────────────── */}
+      {/* ── OUR WORK (only once the service has photos or a video) ── */}
+      {hasWork && (
       <section ref={workRef} className="py-28" style={{ background: 'var(--bg-elevated)' }}>
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-14">
@@ -178,7 +182,8 @@ function ServiceDetail({ svc }) {
             </Link>
           </div>
 
-          <div className={`grid grid-cols-1 ${clip ? 'lg:grid-cols-3' : ''} gap-5 items-start`}>
+          <div className={`grid grid-cols-1 ${clip && hasPhotos ? 'lg:grid-cols-3' : ''} gap-5 items-start`}>
+            {hasPhotos && (
             <div className={`${clip ? 'lg:col-span-2' : ''} grid ${fewPhotos ? 'grid-cols-3' : 'grid-cols-2 sm:grid-cols-3'} gap-3`}>
               {page.gallery.map(({ src, alt }, i) => (
                 <div key={src}
@@ -188,17 +193,20 @@ function ServiceDetail({ svc }) {
                 </div>
               ))}
             </div>
+            )}
             {clip && (
-              <div className={`reveal-scale ${workInView ? 'in-view' : ''} delay-300 w-full max-w-[300px] mx-auto lg:mx-0 lg:justify-self-center`}>
+              <div className={`reveal-scale ${workInView ? 'in-view' : ''} delay-300 w-full max-w-[300px] mx-auto ${hasPhotos ? 'lg:mx-0 lg:justify-self-center' : ''}`}>
                 <FeatureReel clip={clip} />
               </div>
             )}
           </div>
         </div>
       </section>
+      )}
 
       {/* ── FAQ ───────────────────────────────────────────────────── */}
-      <section className="py-28" style={{ background: 'var(--bg)' }}>
+      {/* Backgrounds keep alternating whether or not "Our Work" is shown */}
+      <section className="py-28" style={{ background: hasWork ? 'var(--bg)' : 'var(--bg-elevated)' }}>
         <div className="max-w-3xl mx-auto px-6 lg:px-12">
           <div className="text-center mb-14">
             <SectionLabel>Good to Know</SectionLabel>
@@ -206,7 +214,7 @@ function ServiceDetail({ svc }) {
           </div>
           <div className="space-y-3">
             {page.faqs.map(([q, a], i) => (
-              <details key={q} open={i === 0} className="group rounded-2xl border px-6 py-5" style={{ background: 'var(--bg-elevated)', borderColor: 'var(--border)' }}>
+              <details key={q} open={i === 0} className="group rounded-2xl border px-6 py-5" style={{ background: hasWork ? 'var(--bg-elevated)' : 'var(--bg)', borderColor: 'var(--border)' }}>
                 <summary className="flex items-center justify-between gap-6 cursor-pointer list-none text-sm font-semibold" style={{ color: 'var(--text-1)' }}>
                   <h3 className="font-sans text-sm font-semibold">{q}</h3>
                   <span className="shrink-0 w-7 h-7 rounded-full flex items-center justify-center transition-transform duration-300 group-open:rotate-45"
@@ -220,19 +228,22 @@ function ServiceDetail({ svc }) {
       </section>
 
       {/* ── OTHER SERVICES ────────────────────────────────────────── */}
-      <section className="py-28" style={{ background: 'var(--bg-elevated)' }}>
+      <section className="py-28" style={{ background: hasWork ? 'var(--bg-elevated)' : 'var(--bg)' }}>
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
           <div className="text-center mb-14">
             <SectionLabel>Explore More</SectionLabel>
             <h2 className="font-display text-4xl sm:text-5xl" style={{ color: 'var(--text-1)' }}>Other Services</h2>
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+          {/* Centred rows (2 / 3 / 4 per row) so any number of services stays tidy */}
+          <div className="flex flex-wrap justify-center gap-4">
             {others.map((s) => (
-              <Link key={s.slug} to={servicePath(s)} className="group relative block overflow-hidden rounded-2xl img-shine" style={{ aspectRatio: '3/4' }}>
-                <img src={s.page.gallery[0].src} alt={s.page.gallery[0].alt} className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-spring" loading="lazy" />
+              <Link key={s.slug} to={servicePath(s)}
+                className="group relative block overflow-hidden rounded-2xl img-shine w-[calc(50%-0.5rem)] sm:w-[calc(33.333%-0.667rem)] lg:w-[calc(25%-0.75rem)]"
+                style={{ aspectRatio: '3/4' }}>
+                <img src={getHero(s).src} alt={getHero(s).alt} className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-spring" loading="lazy" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
                 <div className="absolute bottom-0 left-0 right-0 p-5">
-                  <p className="text-[10px] tracking-[0.2em] uppercase mb-1 font-medium" style={{ color: 'var(--accent)' }}>{s.subtitle}</p>
+                  <p className="text-[11px] tracking-[0.2em] uppercase mb-1 font-medium" style={{ color: 'var(--accent)' }}>{s.subtitle}</p>
                   <h3 className="font-display text-xl text-white">{s.title}</h3>
                 </div>
               </Link>

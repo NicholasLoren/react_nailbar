@@ -33,7 +33,8 @@ export default function Layout() {
 
   return (
     <>
-      <div className="min-h-screen flex flex-col" style={{ background: 'var(--bg)' }}>
+      {/* overflow-x-clip: content waiting to slide in (reveal-right etc.) must never widen the page */}
+      <div className="min-h-screen flex flex-col overflow-x-clip" style={{ background: 'var(--bg)' }}>
         <Navigation darkMode={darkMode} setDarkMode={setDarkMode} />
         <main className="flex-1">
           <Outlet />

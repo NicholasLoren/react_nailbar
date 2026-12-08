@@ -60,7 +60,7 @@ export default function Navigation({ darkMode, setDarkMode }) {
           </Link>
 
           {/* Desktop links */}
-          <div className="hidden md:flex items-center gap-10">
+          <div className="hidden lg:flex items-center gap-8 xl:gap-10">
             {links.map(({ to, label }) => (
               <Link
                 key={to}
@@ -81,7 +81,7 @@ export default function Navigation({ darkMode, setDarkMode }) {
             <button
               onClick={() => setDarkMode(!darkMode)}
               aria-label="Toggle theme"
-              className="w-9 h-9 rounded-full flex items-center justify-center transition-colors duration-200 hover:bg-accent/10"
+              className="w-10 h-10 rounded-full flex items-center justify-center transition-colors duration-200 hover:bg-accent/10"
               style={{ color: 'var(--text-2)' }}
             >
               {darkMode ? (
@@ -98,7 +98,7 @@ export default function Navigation({ darkMode, setDarkMode }) {
             {/* Book CTA */}
             <Link
               to="/contact"
-              className="hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold tracking-widest uppercase transition-all duration-300 hover:scale-105 active:scale-95"
+              className="hidden lg:inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold tracking-widest uppercase transition-all duration-300 hover:scale-105 active:scale-95"
               style={{ background: 'var(--accent)', color: '#fff' }}
             >
               Book Now
@@ -106,7 +106,7 @@ export default function Navigation({ darkMode, setDarkMode }) {
 
             {/* Hamburger */}
             <button
-              className="md:hidden relative z-10 w-9 h-9 flex flex-col justify-center items-center gap-1.5 rounded-full"
+              className="lg:hidden relative z-10 w-10 h-10 flex flex-col justify-center items-center gap-1.5 rounded-full"
               onClick={() => setOpen(!open)}
               aria-label="Menu"
               aria-expanded={open}
@@ -122,7 +122,7 @@ export default function Navigation({ darkMode, setDarkMode }) {
       {/* Full-screen mobile menu */}
       <div
         aria-hidden={!open}
-        className={`md:hidden fixed inset-x-0 top-20 bottom-0 transition-opacity duration-300 ${
+        className={`lg:hidden fixed inset-x-0 top-20 bottom-0 transition-opacity duration-300 ${
           open ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         }`}
         style={{ background: 'var(--bg)' }}

@@ -273,7 +273,7 @@ export default function Contact() {
                       {icon}
                     </div>
                     <div>
-                      <p className="text-[10px] tracking-[0.2em] uppercase mb-2 font-semibold" style={{ color: 'var(--text-3)' }}>{label}</p>
+                      <p className="text-[11px] tracking-[0.2em] uppercase mb-2 font-semibold" style={{ color: 'var(--text-3)' }}>{label}</p>
                       {href ? (
                         <a href={href} className="text-sm font-medium leading-relaxed whitespace-pre-line transition-opacity hover:opacity-70" style={{ color: 'var(--text-1)' }}>{value}</a>
                       ) : (

@@ -118,19 +118,25 @@ export default function HeroSlideshow() {
       </button>
 
       {/* Dot indicators */}
-      <div className="absolute bottom-5 left-1/2 -translate-x-1/2 flex gap-1.5 z-10">
+      {/* Each button is a 24px-tall touch target around a small visual dot */}
+      <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex z-10">
         {images.map((_, i) => (
           <button
             key={i}
             onClick={() => goTo(i)}
             aria-label={`Slide ${i + 1}`}
-            className="transition-all duration-500 rounded-full bg-white"
-            style={{
-              width: i === current ? '24px' : '6px',
-              height: '6px',
-              opacity: i === current ? 1 : 0.45,
-            }}
-          />
+            aria-current={i === current ? 'true' : undefined}
+            className="h-6 min-w-6 px-[9px] flex items-center justify-center"
+          >
+            <span
+              className="block transition-all duration-500 rounded-full bg-white"
+              style={{
+                width: i === current ? '24px' : '6px',
+                height: '6px',
+                opacity: i === current ? 1 : 0.45,
+              }}
+            />
+          </button>
         ))}
       </div>
     </div>
