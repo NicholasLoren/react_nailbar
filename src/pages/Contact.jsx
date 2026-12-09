@@ -58,6 +58,10 @@ export default function Contact() {
   const handleSubmit = async (e) => {
     e.preventDefault()
     if (honeypot) { setStatus('success'); return } // silent bot reject
+    // Google Ads "Book appointment" click conversion (function defined in index.html).
+    // onSubmit only runs once the browser's required-field checks pass, so empty
+    // or invalid forms aren't counted. No URL passed: we stay on the page.
+    window.gtag_report_conversion?.()
     setStatus('sending'); setErrorMsg('')
     try {
       const result = await emailjs.send(

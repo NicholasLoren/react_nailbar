@@ -54,6 +54,22 @@
       gtag('config', 'AW-11329538522');
       gtag('event', 'conversion', {'send_to': 'AW-11329538522/pD8OCOLPq_oYENqTrJoq'});
     </script>
+    <!-- Event snippet for Book appointment conversion page.
+         Called from the booking form's "Send Message" button (src/pages/Contact.jsx). -->
+    <script>
+      function gtag_report_conversion(url) {
+        var callback = function () {
+          if (typeof(url) != 'undefined') {
+            window.location = url;
+          }
+        };
+        gtag('event', 'conversion', {
+            'send_to': 'AW-11110504935/4KNyCIGuv8gdEOez87Ep',
+            'event_callback': callback
+        });
+        return false;
+      }
+    </script>
     <!-- Common Ninja: Google Reviews widget -->
     <script src="https://cdn.commoninja.com/sdk/latest/commonninja.js" defer></script>
   </head>
