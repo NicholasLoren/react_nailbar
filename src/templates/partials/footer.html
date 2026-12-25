@@ -1,0 +1,60 @@
+<footer class="bg-elevated border-t border-line">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12 py-20">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-14">
+      <div class="lg:col-span-2">
+        <div class="flex items-center gap-3 mb-5">
+          {{ img('/images/nailbar_logo.webp', 'The Nail Bar UG', '36px', 'h-9 w-auto') }}
+          <span class="font-display text-xl tracking-wide text-ink">The Nail Bar <em class="not-italic text-gradient">UG</em></span>
+        </div>
+        <p class="text-sm leading-relaxed mb-8 max-w-xs text-soft">Kampala's premier destination for luxury nail care and beauty, where every visit is an experience worth savoring.</p>
+        <div class="grid grid-cols-3 gap-1.5 w-44 mb-4">
+          {% for src in site.footerPhotos %}
+          <a href="https://www.instagram.com/the_nail_bar_ug" target="_blank" rel="noopener noreferrer" class="aspect-square overflow-hidden rounded-lg img-shine">{{ img(src, altFor(src) + ', on Instagram', '56px', 'w-full h-full object-cover hover:scale-110 transition-transform duration-500', ar=1) }}</a>
+          {% endfor %}
+        </div>
+        <a href="https://www.instagram.com/the_nail_bar_ug" target="_blank" rel="noopener noreferrer" class="text-xs tracking-widest uppercase font-medium transition-colors duration-200 hover:opacity-70 text-accent">@the_nail_bar_ug →</a>
+      </div>
+
+      <div>
+        <p class="text-xs font-semibold tracking-[0.2em] uppercase mb-8 text-soft">Explore</p>
+        <ul class="space-y-4">
+          {% for l in site.quickLinks %}
+          <li><a href="{{ l.to }}" class="text-sm transition-colors duration-200 hover:opacity-70 text-body">{{ l.label }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div>
+        <p class="text-xs font-semibold tracking-[0.2em] uppercase mb-8 text-soft">Services</p>
+        <ul class="space-y-4">
+          {% for s in services %}
+          <li><a href="{{ servicePath(s) }}" class="text-sm transition-colors duration-200 hover:opacity-70 text-body">{{ s.title }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div>
+        <p class="text-xs font-semibold tracking-[0.2em] uppercase mb-8 text-soft">Visit Us</p>
+        <ul class="space-y-5 text-sm text-body">
+          <li class="leading-relaxed">The Cube, First Floor<br>Kampala, Uganda</li>
+          <li><a href="tel:+256772054361" class="hover:opacity-70 transition-opacity">+256 772 054 361</a></li>
+          <li><a href="mailto:info@thenailbarug.com" class="hover:opacity-70 transition-opacity">info@thenailbarug.com</a></li>
+          <li class="text-soft">Mon – Sat · 9 AM – 9 PM<br>Sun · 9 AM – 7 PM</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="border-t border-line">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="text-xs text-soft">© <span data-year>{{ year }}</span> The Nail Bar UG. All rights reserved.</p>
+      <div class="flex items-center gap-1">
+        {% for s in site.socials %}
+        <a href="{{ s.href }}" target="_blank" rel="noopener noreferrer" aria-label="{{ s.label }}" class="p-2.5 rounded-full transition-colors duration-200 hover:opacity-60 text-soft">{{ icon(s.icon, 'h-4 w-4') }}</a>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button type="button" id="back-to-top" aria-label="Back to top" class="back-to-top fixed bottom-8 right-8 z-40 w-11 h-11 rounded-full flex items-center justify-center text-white shadow-xl transition-all duration-500 hover:scale-110 active:scale-95 bg-accent">{{ icon('up', 'h-4 w-4', 2) }}</button>

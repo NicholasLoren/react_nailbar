@@ -1,0 +1,16 @@
+{% extends "layout.html" %}
+{% block main %}
+<section class="pt-40 pb-32 bg-page">
+  <div class="max-w-3xl mx-auto px-6 lg:px-12 text-center">
+    {{ m.label('404') }}
+    <h1 class="font-display text-6xl sm:text-7xl leading-[0.95] mb-8 text-ink">Page not found</h1>
+    <p class="text-lg mb-12 text-body">The page you're looking for has moved or doesn't exist. Here's where you might want to go instead:</p>
+    <div class="flex flex-wrap justify-center gap-4">
+      <a href="/" class="inline-flex items-center gap-3 px-7 py-4 rounded-full text-sm font-semibold tracking-wide text-white transition-all duration-300 hover:scale-105 active:scale-95 bg-accent shadow-cta">Back to Home</a>
+      {% for l in [['/services', 'Our Services'], ['/gallery', 'Nail Art Gallery'], ['/contact', 'Book an Appointment']] %}
+      <a href="{{ l[0] }}" class="inline-flex items-center px-7 py-4 rounded-full text-sm font-semibold tracking-wide border transition-all duration-300 hover:scale-105 text-ink border-line">{{ l[1] }}</a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

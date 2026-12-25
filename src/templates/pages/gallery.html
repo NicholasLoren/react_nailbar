@@ -1,0 +1,75 @@
+{% extends "layout.html" %}
+{% block main %}
+<section class="relative pt-40 pb-20 overflow-hidden bg-page">
+  <div class="max-w-5xl mx-auto px-6 lg:px-12">
+    <h1>
+      <span class="intro-up block font-sans text-xs tracking-[0.25em] uppercase font-medium mb-6 text-accent">Nail Art Portfolio, Kampala</span>
+      <span class="intro-left block font-display text-6xl sm:text-8xl leading-[0.9] mb-10 text-ink">Our<br> <em class="text-gradient not-italic">Work</em></span>
+    </h1>
+    <p class="intro-up text-lg max-w-lg leading-relaxed text-body">Browse our portfolio of nail art, extensions, and beauty treatments, each piece a testament to our craft.</p>
+  </div>
+</section>
+
+{# Filters + grid share a wrapper so the filter bar only sticks while the photo grid is on screen #}
+<div data-gallery>
+  <div class="sticky top-20 z-30 border-b bg-elevated border-line">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 py-5 flex gap-2 overflow-x-auto [scrollbar-width:none]" role="group" aria-label="Filter photos">
+      {% for f in galleryFilters %}
+      <button type="button" data-filter="{{ f.key }}" aria-pressed="{{ 'true' if loop.first else 'false' }}" class="shrink-0 px-5 py-2.5 rounded-full text-xs font-semibold tracking-widest uppercase transition-all duration-200 bg-muted text-soft aria-pressed:bg-accent aria-pressed:text-white">{{ f.label }}</button>
+      {% endfor %}
+    </div>
+  </div>
+  <section class="py-20 bg-elevated" aria-label="Photos">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div data-lightbox class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+        {% for item in galleryItems %}
+        <a href="{{ item.image }}" data-lightbox-item data-type="image" data-title="{{ item.title }}" data-category="{{ item.category }}" data-reveal
+          class="reveal-scale delay-{{ (loop.index0 % 4) * 100 + 100 }} group relative block overflow-hidden rounded-2xl img-shine focus:outline-none focus-visible:ring-2 focus-visible:ring-accent w-full" style="aspect-ratio:{{ '1/1' if loop.index0 % 5 == 0 else '3/4' }}">
+          {{ img(item.image, item.title + ' by The Nail Bar UG, Kampala', '(min-width: 1280px) 290px, (min-width: 1024px) 23vw, (min-width: 640px) 31vw, 45vw', 'absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-spring', ar=0.75) }}
+          <span class="absolute inset-0 transition-opacity duration-300 opacity-0 group-hover:opacity-100 bg-[linear-gradient(to_top,rgba(10,8,9,0.8)_0%,transparent_60%)]"></span>
+          <span class="absolute bottom-0 left-0 right-0 p-5 translate-y-2 opacity-0 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 text-white text-sm font-display text-center">{{ item.title }}</span>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+</div>
+
+<section id="videos" class="py-28 scroll-mt-20 bg-page">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12">
+    <div class="text-center mb-14">
+      {{ m.label('Watch Our Work', 'mb-4') }}
+      <h2 class="font-display text-4xl sm:text-5xl text-ink">Nail Art in Motion</h2>
+    </div>
+    {# Centred rows (2 / 3 / 5 per row) so any number of clips stays tidy #}
+    <div data-lightbox class="flex flex-wrap justify-center gap-4">
+      {% for clip in videoClips %}
+      <div class="w-[calc(50%-0.5rem)] sm:w-[calc(33.333%-0.667rem)] lg:w-[calc(20%-0.8rem)]">{{ m.videoCard(clip, loop.index0, false, '(min-width: 1024px) 230px, (min-width: 640px) 31vw, 45vw') }}</div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="py-28 bg-elevated">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12">
+    <div class="text-center mb-14">
+      {{ m.label('Follow Along', 'mb-4') }}
+      <h2 class="font-display text-4xl sm:text-5xl mb-3 text-ink">@the_nail_bar_ug</h2>
+      <a href="https://www.instagram.com/the_nail_bar_ug" target="_blank" rel="noopener noreferrer" class="text-xs tracking-widest uppercase font-medium transition-opacity hover:opacity-60 text-accent">Follow on Instagram →</a>
+    </div>
+    <div class="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-2">
+      {% for src in instagramGrid %}
+      <a href="https://www.instagram.com/the_nail_bar_ug" target="_blank" rel="noopener noreferrer" class="aspect-square overflow-hidden rounded-xl img-shine">{{ img(src, altFor(src) + ', on Instagram', '(min-width: 1024px) 190px, (min-width: 640px) 23vw, 30vw', 'w-full h-full object-cover hover:scale-110 transition-transform duration-500', ar=1) }}</a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="py-28 text-center bg-muted">
+  <div class="max-w-3xl mx-auto px-6 lg:px-12">
+    {{ m.label('Love What You See?') }}
+    <h2 class="font-display text-5xl sm:text-6xl mb-8 text-ink">Let Us Create<br> Something for You</h2>
+    <a href="/contact" class="inline-flex items-center gap-3 px-9 py-5 rounded-full text-white text-sm font-semibold tracking-wide transition-all duration-300 hover:scale-105 active:scale-95 bg-accent">Book an Appointment</a>
+  </div>
+</section>
+{% endblock %}

@@ -1,5 +1,5 @@
 // Every service has a listing row on /services and its own landing page at
-// /services/<slug> (src/pages/ServicePage.jsx), prerendered with its own
+// /services/<slug> (src/templates/pages/service.html), built with its own
 // title, description, Service + FAQ structured data and breadcrumbs.
 //
 // Copy rule: describe only what the salon actually offers. Prices, timings

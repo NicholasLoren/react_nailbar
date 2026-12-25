@@ -1,0 +1,40 @@
+{# main.js toggles data-scrolled / data-open; the matching styles are in site.css #}
+<header id="site-header" class="site-header fixed top-0 inset-x-0 z-50 transition-all duration-500">
+  <nav aria-label="Main" class="max-w-7xl mx-auto px-6 lg:px-12">
+    <div class="flex items-center justify-between h-20">
+      <a href="/" class="flex items-center gap-3 group shrink-0">
+        {{ img('/images/nailbar_logo.webp', 'The Nail Bar UG', '36px', 'h-9 w-auto object-contain group-hover:scale-105 transition-transform duration-300', eager=true) }}
+        <span class="hidden sm:block font-display text-xl tracking-wide text-ink">The Nail Bar <em class="not-italic text-gradient">UG</em></span>
+      </a>
+
+      <div class="hidden lg:flex items-center gap-8 xl:gap-10">
+        {% for l in site.nav %}
+        {% set active = isActive(l.to, path) %}
+        <a href="{{ l.to }}" {% if active %}aria-current="{{ 'page' if l.to == path else 'true' }}"{% endif %} class="nav-link text-xs font-medium tracking-[0.18em] uppercase transition-colors duration-200 {{ 'active text-accent' if active else 'text-body' }}">{{ l.label }}</a>
+        {% endfor %}
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button type="button" data-theme-toggle aria-label="Toggle theme" class="w-10 h-10 rounded-full flex items-center justify-center transition-colors duration-200 hover:bg-accent/10 text-body">
+          {{ icon('sun', 'w-4 h-4 hidden dark:block') }}
+          {{ icon('moon', 'w-4 h-4 dark:hidden') }}
+        </button>
+        <a href="/contact" class="hidden lg:inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold tracking-widest uppercase transition-all duration-300 hover:scale-105 active:scale-95 bg-accent text-white">Book Now</a>
+        <button type="button" data-menu-toggle aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu" class="menu-button lg:hidden relative z-10 w-10 h-10 flex flex-col justify-center items-center gap-1.5 rounded-full text-ink">
+          <span class="block h-px w-5 bg-current transition-all duration-300 origin-center"></span>
+          <span class="block h-px w-4 bg-current transition-all duration-300"></span>
+          <span class="block h-px w-5 bg-current transition-all duration-300 origin-center"></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div id="mobile-menu" inert class="mobile-menu lg:hidden fixed inset-x-0 top-20 bottom-0 transition-opacity duration-300 bg-page">
+    <div class="h-full flex flex-col items-center justify-center gap-3 px-6 pb-20">
+      {% for l in site.nav %}
+      <a href="{{ l.to }}" style="--i:{{ loop.index0 }}" class="font-display text-4xl transition-all duration-500 {{ 'text-accent' if isActive(l.to, path) else 'text-ink' }}">{{ l.label }}</a>
+      {% endfor %}
+      <a href="/contact" style="--i:{{ site.nav.length }}" class="mt-6 px-8 py-4 rounded-full text-sm font-semibold tracking-widest uppercase transition-all duration-500 bg-accent text-white">Book Now</a>
+    </div>
+  </div>
+</header>

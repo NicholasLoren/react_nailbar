@@ -1,16 +1,30 @@
-# React + Vite
+# The Nail Bar UG
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The website at [thenailbarug.com](https://thenailbarug.com): plain HTML, Tailwind CSS and vanilla JavaScript. A small build script turns the templates into finished pages.
 
-Currently, two official plugins are available:
+```sh
+npm install
+npm run dev      # opens on http://localhost:5173 or the next free port, rebuilds on save (refresh to see changes)
+npm run build    # writes dist/ and checks every page, link and SEO tag
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Where things are
 
-## React Compiler
+| To change | Edit |
+| --- | --- |
+| Wording and layout of a page | `src/templates/pages/*.html` |
+| Header, footer, `<head>` | `src/templates/partials/`, `src/templates/layout.html` |
+| Services (text, FAQs, photos) | `src/data/services.js`: each entry gets its own page |
+| Gallery photos and videos | `src/data/gallery.js`, `src/data/videos.js` |
+| Page titles, descriptions, structured data | `src/data/seo.js` |
+| Other lists and photo alt text | `src/data/site.js` |
+| Styles | `src/css/site.css`, `tailwind.config.js` |
+| Menu, slideshow, lightbox, booking form | `src/js/main.js` |
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Put new photos in `public/images` as `.webp`. The build makes the smaller phone sizes.
 
-## Expanding the ESLint configuration
+## Deploying
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Netlify builds and publishes every push to `main`, using `netlify.toml`. If the build or its checks fail, the previous version stays live.
+
+The booking form is sent through EmailJS and needs the three `VITE_EMAILJS_*` variables from `.env.example`: in `.env` locally, and in Netlify's environment variables.

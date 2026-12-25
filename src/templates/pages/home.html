@@ -1,0 +1,188 @@
+{% extends "layout.html" %}
+{% block main %}
+<section class="relative min-h-screen flex items-center overflow-hidden bg-page">
+  <div class="absolute -top-40 -right-40 w-[600px] h-[600px] rounded-full opacity-[0.07] pointer-events-none bg-[radial-gradient(circle,var(--accent),transparent_70%)]"></div>
+  <div class="absolute -bottom-40 -left-40 w-[400px] h-[400px] rounded-full opacity-[0.05] pointer-events-none bg-[radial-gradient(circle,var(--gold),transparent_70%)]"></div>
+
+  <div class="max-w-7xl mx-auto px-6 lg:px-12 w-full pt-28 pb-20 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+    <div>
+      {# The badge sits inside the h1 so the page heading says what and where #}
+      <h1>
+        <span class="hero-text-1 inline-flex items-center gap-2.5 px-4 py-2 rounded-full mb-8 font-sans text-xs font-medium tracking-widest uppercase bg-accent-muted text-accent"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span>Kampala's Premier Nail Salon</span>
+        <span class="hero-text-2 block font-display text-6xl sm:text-7xl lg:text-8xl leading-[0.95] mb-8 text-ink">Where<br> <em class="text-gradient not-italic">Beauty</em><br> Meets Art</span>
+      </h1>
+      <p class="hero-text-3 text-base leading-relaxed mb-10 max-w-md text-body">Step into a world of luxury nail care. Expert technicians, premium products, and stunning results, every single visit.</p>
+      <div class="hero-text-3 flex flex-wrap gap-4">
+        <a href="/services" class="inline-flex items-center gap-3 px-7 py-4 rounded-full text-sm font-semibold tracking-wide text-white transition-all duration-300 hover:scale-105 active:scale-95 bg-accent shadow-cta">Explore Services {{ icon('arrow', 'h-4 w-4', 2) }}</a>
+        <a href="/contact" class="inline-flex items-center gap-3 px-7 py-4 rounded-full text-sm font-semibold tracking-wide transition-all duration-300 hover:scale-105 active:scale-95 border border-line text-ink">Book Now</a>
+      </div>
+    </div>
+
+    <div class="relative hero-image">
+      <div class="relative h-[520px] sm:h-[580px]">
+        <div data-slideshow role="group" aria-roledescription="carousel" aria-label="Our nail work" class="relative w-full h-full rounded-3xl overflow-hidden">
+          <div data-track class="absolute inset-0 flex h-full cursor-grab active:cursor-grabbing select-none touch-pan-y transition-transform duration-700 ease-spring">
+            {% for src in site.heroSlides %}
+            <div class="w-full h-full flex-shrink-0">{{ img(src, altFor(src), '(min-width: 1280px) 560px, (min-width: 1024px) 45vw, 90vw', 'w-full h-full object-cover pointer-events-none', eager=loop.first, priority=loop.first, ar=0.9) }}</div>
+            {% endfor %}
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent pointer-events-none"></div>
+          <button type="button" data-prev aria-label="Previous slide" class="glass absolute left-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full items-center justify-center transition-all duration-200 hover:scale-110 hidden sm:flex text-ink">{{ icon('left', 'h-4 w-4', 2) }}</button>
+          <button type="button" data-next aria-label="Next slide" class="glass absolute right-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full items-center justify-center transition-all duration-200 hover:scale-110 hidden sm:flex text-ink">{{ icon('right', 'h-4 w-4', 2) }}</button>
+          {# Each dot is a 24px touch target around a small visual dot #}
+          <div class="absolute bottom-2 left-1/2 -translate-x-1/2 flex z-10">
+            {% for src in site.heroSlides %}
+            <button type="button" data-dot aria-label="Slide {{ loop.index }}" {% if loop.first %}aria-current="true"{% endif %} class="group h-6 min-w-6 px-[9px] flex items-center justify-center"><span class="block transition-all duration-500 rounded-full bg-white w-1.5 h-1.5 opacity-[0.45] group-aria-[current=true]:w-6 group-aria-[current=true]:opacity-100"></span></button>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+      <div class="float absolute -left-6 top-1/4 glass rounded-2xl px-5 py-4 shadow-xl hidden sm:block min-w-[160px]">
+        <p class="font-display text-3xl font-light text-accent">500+</p>
+        <p class="text-xs tracking-widest uppercase mt-1 text-soft">Happy Clients</p>
+      </div>
+      <div class="float-delay absolute -right-4 bottom-1/4 glass rounded-2xl px-5 py-4 shadow-xl hidden sm:block">
+        <div class="flex items-center gap-2 mb-1">{% for i in range(5) %}{{ icon('star', 'h-3 w-3 text-yellow-400') }}{% endfor %}</div>
+        <p class="text-xs font-medium text-ink">Top Rated Salon</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 hidden xl:flex flex-col items-center gap-2">
+    <p class="text-[11px] tracking-[0.3em] uppercase text-soft">Scroll</p>
+    <div class="w-px h-12 overflow-hidden bg-line"><div class="w-full h-1/2 animate-bounce bg-accent"></div></div>
+  </div>
+</section>
+
+<div class="overflow-hidden py-5 border-y border-line bg-muted">
+  <div class="flex whitespace-nowrap marquee-track gap-0">
+    {% for n in range(4) %}
+    <div class="flex"{% if n > 0 %} aria-hidden="true"{% endif %}>
+      {% for item in site.marquee %}
+      <span class="inline-flex items-center gap-4 px-6 text-xs font-semibold tracking-[0.25em] uppercase text-soft">{{ item }}<span class="w-1.5 h-1.5 rounded-full flex-shrink-0 bg-accent"></span></span>
+      {% endfor %}
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<section class="py-32 bg-page">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-16 gap-6">
+      <div>
+        {{ m.label('What We Offer', 'mb-4') }}
+        <h2 class="font-display text-5xl sm:text-6xl leading-tight text-ink">Our<br> Services</h2>
+      </div>
+      <a href="/services" class="inline-flex items-center gap-2 text-sm font-medium tracking-wide transition-opacity hover:opacity-60 shrink-0 text-body">View all services <span>→</span></a>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+      {% for s in site.featuredServices %}
+      <a href="{{ s.to }}" data-reveal class="reveal delay-{{ loop.index * 100 }} group relative block overflow-hidden rounded-2xl img-shine aspect-[3/4]">
+        {{ img(s.image, altFor(s.image, s.title + ' at The Nail Bar UG, Kampala'), '(min-width: 1280px) 390px, (min-width: 640px) 31vw, 90vw', 'absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-spring', ar=0.75) }}
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+        <div class="absolute bottom-0 left-0 right-0 p-6">
+          <p class="text-xs tracking-[0.2em] uppercase mb-2 font-medium text-accent">{{ s.subtitle }}</p>
+          <h3 class="font-display text-2xl text-white mb-3">{{ s.title }}</h3>
+          <span class="inline-flex items-center gap-2 text-white/80 text-xs tracking-widest uppercase font-medium transition-all duration-300 lg:translate-y-2 lg:opacity-0 group-hover:opacity-100 group-hover:translate-y-0">Explore <span aria-hidden="true">→</span></span>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="py-32 bg-elevated">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12">
+    <div data-reveal class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+      <div class="reveal-left relative">
+        <div class="grid grid-cols-2 gap-3">
+          {{ img('/images/5.webp', 'The Nail Bar UG salon entrance at The Cube, Kampala', '(min-width: 1024px) 280px, 45vw', 'rounded-2xl w-full h-64 object-cover', ar=0.8) }}
+          {{ img('/images/7.webp', 'The Nail Bar UG nail technician team', '(min-width: 1024px) 280px, 45vw', 'rounded-2xl w-full h-64 object-cover mt-10', ar=0.8) }}
+          {{ img('/images/31.webp', 'Pink gel manicure with gold foil accents', '(min-width: 1024px) 280px, 45vw', 'rounded-2xl w-full h-48 object-cover') }}
+          {{ img('/images/42.webp', 'Nail technician giving a pedicure at The Nail Bar UG', '(min-width: 1024px) 280px, 45vw', 'rounded-2xl w-full h-48 object-cover mt-6', ar=1) }}
+        </div>
+        <div class="absolute -bottom-6 left-1/2 -translate-x-1/2 glass rounded-2xl px-6 py-4 text-center shadow-xl w-44">
+          <p class="font-display text-2xl font-light text-accent">Est.</p>
+          <p class="font-display text-4xl text-ink">2020</p>
+        </div>
+      </div>
+      <div class="reveal-right">
+        {{ m.label('Our Story') }}
+        <h2 class="font-display text-5xl sm:text-6xl mb-8 leading-tight text-ink">Passion<br> Meets Craft</h2>
+        <div class="space-y-5 text-sm leading-relaxed text-body">
+          <p>The Nail Bar UG was born from a deep love of beauty and a mission to bring world-class nail artistry to Kampala. Nestled in The Cube, we created a sanctuary where every client is treated like royalty.</p>
+          <p>Our expert technicians blend artistry with precision, delivering experiences that go beyond aesthetics. They refresh the soul. From classic manicures to avant-garde nail art, your vision is our canvas.</p>
+        </div>
+        <div class="mt-10 pt-10 flex gap-12 border-t border-line">
+          {% for s in [['500+', 'Happy Clients'], ['6+', 'Services Offered'], ['7', 'Days a Week']] %}
+          <div>
+            <p class="font-display text-4xl text-gradient">{{ s[0] }}</p>
+            <p class="text-xs tracking-widest uppercase mt-1 text-soft">{{ s[1] }}</p>
+          </div>
+          {% endfor %}
+        </div>
+        <a href="/about" class="inline-flex items-center gap-3 mt-10 text-sm font-medium tracking-wide group text-accent">Read our full story <span class="group-hover:translate-x-1 transition-transform duration-200">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-32 overflow-hidden bg-muted">
+  <div data-reveal class="max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-20 items-center">
+    <div class="reveal-left">
+      {{ m.label('Watch Us Work') }}
+      <h2 class="font-display text-5xl sm:text-6xl mb-8 leading-tight text-ink">Artistry,<br> <em class="text-gradient not-italic">Up Close</em></h2>
+      <p class="text-sm leading-relaxed mb-8 max-w-md text-body">Step inside our Kampala studio. From careful cuticle work and shaping to the final glossy coat, every set is finished by hand with the same attention to detail. Turn the sound on and see for yourself.</p>
+      <ul class="space-y-3 mb-10 text-sm text-body">
+        {% for t in ['Hygienic, sterilised tools for every client', 'Manicures, pedicures, acrylics & custom nail art', 'Walk-ins welcome, open 7 days a week'] %}
+        <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full shrink-0 bg-accent"></span>{{ t }}</li>
+        {% endfor %}
+      </ul>
+      <div class="flex flex-wrap gap-4">
+        <a href="/contact" class="inline-flex items-center gap-3 px-7 py-4 rounded-full text-sm font-semibold tracking-wide text-white transition-all duration-300 hover:scale-105 active:scale-95 bg-accent shadow-cta">Book Your Set</a>
+        <a href="/gallery#videos" class="inline-flex items-center gap-3 px-7 py-4 rounded-full border text-sm font-semibold tracking-wide transition-all duration-300 hover:scale-105 active:scale-95 border-accent text-accent">More Videos {{ icon('arrow', 'h-4 w-4', 2) }}</a>
+      </div>
+    </div>
+    <div data-lightbox class="reveal-right flex items-center justify-center gap-3 sm:gap-5">
+      <div class="w-[27%] translate-y-10">{{ m.videoCard(site.sideClips[0], 0, true, '(min-width: 1024px) 160px, 27vw') }}</div>
+      <div class="w-[44%] max-w-[300px]">{{ m.featureReel(site.featureClip) }}</div>
+      <div class="w-[27%] -translate-y-10">{{ m.videoCard(site.sideClips[1], 1, true, '(min-width: 1024px) 160px, 27vw') }}</div>
+    </div>
+  </div>
+</section>
+
+<section class="py-32 bg-page">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12">
+    <div class="text-center mb-16">
+      {{ m.label('Our Portfolio', 'mb-4') }}
+      <h2 class="font-display text-5xl sm:text-6xl text-ink">Recent Work</h2>
+    </div>
+    <div data-reveal class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+      {% for src in site.galleryPreview %}
+      {% set square = loop.first or loop.last %}
+      <div class="reveal-scale delay-{{ (loop.index0 % 3 + 1) * 100 }} group overflow-hidden rounded-2xl img-shine {{ 'aspect-square' if square else 'aspect-[4/5]' }}">{{ img(src, altFor(src), '(min-width: 1280px) 390px, (min-width: 640px) 31vw, 45vw', 'w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-spring', ar=(1 if square else 0.8)) }}</div>
+      {% endfor %}
+    </div>
+    <div class="text-center mt-12">
+      <a href="/gallery" class="inline-flex items-center gap-3 px-8 py-4 rounded-full border text-sm font-semibold tracking-wide transition-all duration-300 hover:scale-105 active:scale-95 border-accent text-accent">View Full Gallery {{ icon('arrow', 'h-4 w-4', 2) }}</a>
+    </div>
+  </div>
+</section>
+
+<section class="py-32 bg-elevated">
+  {% set labelMb = 'mb-4' %}{% include "partials/reviews.html" %}
+</section>
+
+<section data-reveal class="relative py-40 overflow-hidden bg-muted">
+  <p aria-hidden="true" class="absolute inset-0 flex items-center justify-center font-display text-[20vw] font-light opacity-[0.04] select-none pointer-events-none !leading-none whitespace-nowrap text-ink">LUXURY</p>
+  <div class="relative max-w-4xl mx-auto px-6 lg:px-12 text-center reveal">
+    {{ m.label('Ready?') }}
+    <h2 class="font-display text-5xl sm:text-7xl mb-8 leading-tight text-ink">Experience<br> <em class="text-gradient not-italic">True Luxury</em></h2>
+    <p class="text-base mb-12 max-w-lg mx-auto text-body">Join hundreds of clients who trust The Nail Bar UG for their most important moments.</p>
+    <div class="flex flex-wrap justify-center gap-4">
+      <a href="/contact" class="inline-flex items-center gap-3 px-9 py-5 rounded-full text-white text-sm font-semibold tracking-wide transition-all duration-300 hover:scale-105 active:scale-95 bg-accent shadow-cta-lg">Book Your Appointment</a>
+      <a href="/gallery" class="inline-flex items-center gap-3 px-9 py-5 rounded-full text-sm font-semibold tracking-wide border transition-all duration-300 hover:scale-105 active:scale-95 border-line text-body">View Our Work</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

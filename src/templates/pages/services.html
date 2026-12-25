@@ -1,0 +1,90 @@
+{% extends "layout.html" %}
+{% block main %}
+<section class="relative pt-40 pb-20 overflow-hidden bg-page">
+  <div class="absolute inset-0 pointer-events-none">
+    <div class="absolute -top-20 -left-20 w-96 h-96 rounded-full opacity-[0.06] blur-3xl bg-gold"></div>
+  </div>
+  <div class="max-w-5xl mx-auto px-6 lg:px-12">
+    {# The small label sits inside the h1 so the page heading says what and where #}
+    <h1>
+      <span class="intro-up block font-sans text-xs tracking-[0.25em] uppercase font-medium mb-6 text-accent">Nail &amp; Beauty Salon in Kampala</span>
+      <span class="intro-left block font-display text-6xl sm:text-8xl leading-[0.9] mb-10 text-ink">Our<br> <em class="text-gradient not-italic">Services</em></span>
+    </h1>
+    <p class="intro-up text-lg max-w-xl leading-relaxed text-body">From classic elegance to bold artistry, a complete range of luxury nail and beauty services tailored entirely to you.</p>
+  </div>
+</section>
+
+<section class="py-8 bg-elevated">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12">
+    {% for s in services %}
+    {% set to = servicePath(s) %}
+    <div data-reveal class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center py-20 border-b last:border-0 border-line {{ 'lg:grid-flow-dense' if s.reverse }}">
+      <div class="{{ 'lg:col-start-2' if s.reverse }} reveal-scale overflow-hidden rounded-3xl img-shine aspect-[4/3]">
+        <a href="{{ to }}" aria-label="{{ s.title }}: learn more" class="block w-full h-full">{{ img(s.image, altFor(s.image, s.title + ' at The Nail Bar UG, Kampala'), '(min-width: 1280px) 570px, (min-width: 1024px) 45vw, 90vw', 'w-full h-full object-cover hover:scale-105 transition-transform duration-700 ease-spring', ar=4/3) }}</a>
+      </div>
+      <div class="{{ 'lg:col-start-1 lg:row-start-1' if s.reverse }} reveal delay-200">
+        {{ m.label(s.subtitle) }}
+        <h2 class="font-display text-5xl sm:text-6xl mb-6 leading-tight text-ink"><a href="{{ to }}" class="hover:opacity-80 transition-opacity">{{ s.title }}</a></h2>
+        <p class="text-sm leading-relaxed mb-8 text-body">{{ s.description }}</p>
+        <ul class="space-y-3 mb-10">
+          {% for f in s.features %}
+          <li class="flex items-center gap-3 text-sm text-body"><span class="w-4 h-px flex-shrink-0 bg-accent"></span>{{ f }}</li>
+          {% endfor %}
+        </ul>
+        <div class="flex flex-wrap items-center gap-6">
+          <a href="/contact?service={{ s.booking | urlencode }}" class="inline-flex items-center gap-3 px-7 py-4 rounded-full text-white text-sm font-semibold tracking-wide transition-all duration-300 hover:scale-105 active:scale-95 bg-accent">Book This Service {{ icon('arrow', 'h-4 w-4', 2) }}</a>
+          <a href="{{ to }}" class="inline-flex items-center gap-2 text-sm font-medium tracking-wide group text-accent">More about {{ s.title | lower }} <span class="group-hover:translate-x-1 transition-transform duration-200" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="py-28 bg-page">
+  <div class="max-w-6xl mx-auto px-6 lg:px-12">
+    <div class="text-center mb-14">
+      {{ m.label('See It in Action') }}
+      <h2 class="font-display text-4xl sm:text-5xl mb-4 text-ink">Watch Our Technicians Work</h2>
+      <p class="text-sm max-w-md mx-auto text-body">Real clients, real results. Tap any clip to watch it with sound.</p>
+    </div>
+    <div data-lightbox class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      {% for clip in site.actionClips %}
+      {{ m.videoCard(clip, loop.index0, false, '(min-width: 1024px) 250px, 45vw') }}
+      {% endfor %}
+    </div>
+    <div class="text-center mt-12">
+      <a href="/gallery#videos" class="inline-flex items-center gap-3 text-sm font-medium tracking-wide group text-accent">See all our videos <span class="group-hover:translate-x-1 transition-transform duration-200">→</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="relative py-32 overflow-hidden">
+  <div class="absolute inset-0 bg-[linear-gradient(135deg,var(--bg-muted)_0%,var(--bg-elevated)_100%)]"></div>
+  <div class="absolute right-0 top-0 w-80 h-80 rounded-full opacity-20 blur-3xl bg-accent"></div>
+  <div class="relative max-w-4xl mx-auto px-6 lg:px-12 text-center">
+    {{ m.label('Ready?') }}
+    <h2 class="font-display text-5xl sm:text-7xl mb-8 leading-tight text-ink">Ready to Indulge?</h2>
+    <p class="mb-12 max-w-md mx-auto text-sm leading-relaxed text-body">Book your appointment and let our expert technicians transform your look.</p>
+    <a href="/contact" class="inline-flex items-center gap-3 px-9 py-5 rounded-full text-white text-sm font-semibold tracking-wide transition-all duration-300 hover:scale-105 active:scale-95 bg-accent shadow-cta-lg">Book Now</a>
+  </div>
+</section>
+
+<section data-reveal class="py-28 bg-page">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12">
+    <div class="text-center mb-16">
+      {{ m.label('Pricing', 'mb-4') }}
+      <h2 class="font-display text-5xl sm:text-6xl text-ink">Fair &amp; Transparent</h2>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+      {% for p in site.pricingFeatures %}
+      <div class="reveal delay-{{ loop.index * 100 }} p-10 rounded-3xl text-center bg-elevated border border-line">
+        <div class="w-14 h-14 mx-auto rounded-2xl mb-7 flex items-center justify-center bg-accent-muted"><div class="w-4 h-4 rounded-full bg-accent"></div></div>
+        <h3 class="font-display text-2xl mb-4 text-ink">{{ p.title }}</h3>
+        <p class="text-sm leading-relaxed text-soft">{{ p.desc }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

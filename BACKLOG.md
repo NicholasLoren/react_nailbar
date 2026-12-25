@@ -44,8 +44,6 @@ Open follow-ups for thenailbarug.com. Newest additions at the top of each sectio
       now that they play with sound on the site.
 - [ ] **Gallery grid**: 26 photos leaves an incomplete last row (2 of 4 columns).
       Add or remove photos to fill it.
-- [ ] **Instagram grid alt text** (Gallery page and footer) is generic
-      ("Nail art photo N…"). Use descriptive alt text like the gallery's.
-- [ ] **Lint issues that predate this work**: unused `StatCard`/`statsRef` in
-      `src/pages/Home.jsx`, set-state-in-effect in `src/components/Navigation.jsx`,
-      missing `options` dependency in `src/hooks/useInView.js`.
+- [ ] **Colour contrast**: the light grey small text and the white-on-rose buttons
+      are below the recommended contrast (WCAG AA). Fixing it means slightly
+      darker brand colours (`--text-3`, `--accent` in `src/css/site.css`).

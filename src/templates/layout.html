@@ -1,0 +1,76 @@
+{% import "macros.html" as m with context %}<!doctype html>
+<html lang="en-UG">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ fullTitle }}</title>
+  {% if notFound %}
+  <meta name="robots" content="noindex, follow">
+  {% else %}
+  <meta name="description" content="{{ meta.description }}">
+  <link rel="canonical" href="{{ url }}">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  {% endif %}
+  {# js: lets site.css hide scroll-reveal content. dark: saved or system theme, set before first paint. #}
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      var d = localStorage.getItem('darkMode');
+      if (d === 'true' || (d === null && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+    } catch (e) {}
+  </script>
+  <link rel="preload" href="{{ assets.fontDisplay }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ assets.fontBody }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ assets.css }}">
+  <script src="{{ assets.js }}" defer onerror="document.documentElement.classList.remove('js')"></script>
+  <link rel="icon" href="/images/nailbar_logo.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="96x96" href="/images/icon-96.png">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <meta name="theme-color" content="#c49a8a">
+  <meta name="geo.region" content="UG-C">
+  <meta name="geo.placename" content="Kampala">
+  <meta name="geo.position" content="0.3384357;32.5850633">
+  <meta name="ICBM" content="0.3384357, 32.5850633">
+  {% if not notFound %}
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ url }}">
+  <meta property="og:title" content="{{ fullTitle }}">
+  <meta property="og:description" content="{{ meta.description }}">
+  <meta property="og:image" content="{{ ogImage.url }}">
+  <meta property="og:image:width" content="{{ ogImage.width }}">
+  <meta property="og:image:height" content="{{ ogImage.height }}">
+  <meta property="og:image:alt" content="{{ meta.imageAlt or fullTitle }}">
+  <meta property="og:site_name" content="The Nail Bar UG">
+  <meta property="og:locale" content="en_UG">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ fullTitle }}">
+  <meta name="twitter:description" content="{{ meta.description }}">
+  <meta name="twitter:image" content="{{ ogImage.url }}">
+  <meta name="twitter:image:alt" content="{{ meta.imageAlt or fullTitle }}">
+  {% for s in schemas %}
+  <script type="application/ld+json">{{ jsonLd(s) }}</script>
+  {% endfor %}
+  {% endif %}
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-11110504935"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'AW-11110504935');
+  </script>
+  {# Fetch the next page while the visitor is about to click it #}
+  <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/images/*"}},{"not":{"href_matches":"/videos/*"}}]},"eagerness":"moderate"}]}</script>
+</head>
+<body>
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:px-5 focus:py-3 focus:rounded-full focus:bg-elevated focus:text-ink">Skip to content</a>
+  {# overflow-x-clip: content waiting to slide in must never widen the page #}
+  <div class="min-h-screen flex flex-col overflow-x-clip bg-page">
+    {% include "partials/header.html" %}
+    <main id="main" class="flex-1">
+{% block main %}{% endblock %}
+    </main>
+    {% include "partials/footer.html" %}
+  </div>
+</body>
+</html>

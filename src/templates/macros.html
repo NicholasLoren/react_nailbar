@@ -1,0 +1,51 @@
+{# Reusable pieces. icon() and img() are helpers defined in scripts/build.mjs. #}
+
+{% macro label(text, mb='mb-6') %}<p class="text-xs tracking-[0.25em] uppercase font-medium {{ mb }} text-accent">{{ text }}</p>{% endmacro %}
+
+{# Poster image underneath, <video> on top. Nothing but the lazy poster is
+   downloaded until the visitor hovers or taps. The link opens the lightbox
+   (src/js/main.js), or the plain video file without JavaScript. #}
+{% macro videoCard(clip, index=0, compact=false, sizes='50vw') %}
+<a href="{{ clip.src }}" data-lightbox-item data-type="video" data-title="{{ clip.title }}" data-poster="{{ clip.poster }}"
+  aria-label="Play video: {{ clip.title }}"
+  class="reveal-scale delay-{{ (index % 4) * 100 + 100 }} group relative block overflow-hidden rounded-2xl img-shine focus:outline-none focus-visible:ring-2 focus-visible:ring-accent w-full shadow-lg bg-muted aspect-[9/16]" data-reveal>
+  {{ img(clip.poster, '', sizes, 'absolute inset-0 w-full h-full object-cover') }}
+  <video src="{{ clip.src }}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-hover-play class="absolute inset-0 w-full h-full object-cover"></video>
+  <span class="absolute inset-0 transition-opacity duration-300 opacity-100 group-hover:opacity-0 bg-[linear-gradient(to_top,rgba(10,8,9,0.7)_0%,transparent_50%)]"></span>
+  <span class="absolute inset-0 flex items-center justify-center transition-all duration-300 group-hover:opacity-0 group-hover:scale-90">
+    <span class="{{ 'w-10 h-10' if compact else 'w-14 h-14' }} rounded-full flex items-center justify-center shadow-lg bg-white/90 text-accent">{{ icon('play', ('h-4 w-4' if compact else 'h-5 w-5') + ' ml-0.5') }}</span>
+  </span>
+  {% if not compact %}
+  <span class="absolute bottom-0 left-0 right-0 p-5 text-left transition-opacity duration-300 group-hover:opacity-0 block text-white text-sm font-display leading-snug">{{ clip.title }}</span>
+  {% endif %}
+</a>
+{% endmacro %}
+
+{# Plays muted while on screen, with a sound toggle #}
+{% macro featureReel(clip) %}
+<div class="relative overflow-hidden rounded-[1.75rem] shadow-2xl ring-1 ring-black/5 aspect-[9/16] bg-black" data-reel>
+  {{ img(clip.poster, '', '300px', 'absolute inset-0 w-full h-full object-cover') }}
+  <video src="{{ clip.src }}" muted loop playsinline preload="none" aria-label="{{ clip.title }}" class="absolute inset-0 w-full h-full object-cover"></video>
+  <div class="absolute inset-x-0 bottom-0 h-1/3 pointer-events-none bg-[linear-gradient(to_top,rgba(10,8,9,0.75),transparent)]"></div>
+  <p class="absolute bottom-4 left-4 right-14 text-white text-sm font-display leading-snug">{{ clip.title }}</p>
+  <button type="button" data-sound aria-label="Turn sound on" aria-pressed="false"
+    class="absolute bottom-3 right-3 w-10 h-10 rounded-full flex items-center justify-center transition-transform duration-200 hover:scale-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-white bg-white/90 text-accent">
+    <span data-icon-muted>{{ icon('muted', 'h-4 w-4', 2) }}</span>
+    <span data-icon-sound hidden>{{ icon('sound', 'h-4 w-4', 2) }}</span>
+  </button>
+</div>
+{% endmacro %}
+
+{% macro bookButtons(svc, center=false) %}
+<div class="flex flex-wrap gap-4 {{ 'justify-center' if center }}">
+  <a href="/contact?service={{ svc.booking | urlencode }}" class="inline-flex items-center gap-3 px-7 py-4 rounded-full text-sm font-semibold tracking-wide text-white transition-all duration-300 hover:scale-105 active:scale-95 bg-accent shadow-cta">
+    Book {{ svc.title }}
+    {{ icon('arrow', 'h-4 w-4', 2) }}
+  </a>
+  <a href="https://wa.me/256772054361?text={{ ("Hi The Nail Bar UG, I'd like to book: " + svc.booking) | urlencode }}" target="_blank" rel="noopener noreferrer"
+    class="inline-flex items-center gap-3 px-7 py-4 rounded-full border text-sm font-semibold tracking-wide transition-all duration-300 hover:scale-105 active:scale-95 border-accent text-accent">
+    {{ icon('whatsapp', 'h-4 w-4') }}
+    WhatsApp Us
+  </a>
+</div>
+{% endmacro %}

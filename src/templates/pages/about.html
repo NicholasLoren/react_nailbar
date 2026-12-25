@@ -1,0 +1,76 @@
+{% extends "layout.html" %}
+{% block main %}
+<section class="relative pt-40 pb-28 overflow-hidden bg-page">
+  <div class="absolute inset-0 pointer-events-none">
+    <div class="absolute top-0 right-0 w-96 h-96 rounded-full opacity-10 blur-3xl bg-accent"></div>
+  </div>
+  <div class="max-w-5xl mx-auto px-6 lg:px-12">
+    {{ m.label('Our Story') }}
+    <h1 class="intro-left font-display text-6xl sm:text-8xl leading-[0.9] mb-10 text-ink">About<br> The Nail<br> <em class="text-gradient not-italic">Bar UG</em></h1>
+    <p class="intro-left text-lg max-w-xl leading-relaxed text-body">Kampala's premier destination for luxury nail care, where passion, precision, and artistry come together.</p>
+  </div>
+</section>
+
+<section class="py-28 bg-elevated">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+    <div>
+      {{ m.label('How It Started') }}
+      <h2 class="font-display text-5xl mb-8 leading-tight text-ink">Passion Meets Craft</h2>
+      <div class="space-y-6 text-sm leading-relaxed text-body">
+        <p>The Nail Bar UG was born from a deep passion for beauty and a vision to bring world-class nail care to Kampala. Nestled in The Cube on the First Floor, we created a sanctuary where every client is treated like royalty.</p>
+        <p>Our skilled technicians combine artistry with technical precision, offering everything from classic <a href="/services/manicures" class="underline underline-offset-4 decoration-accent hover:text-accent">manicures</a> to intricate <a href="/gallery" class="underline underline-offset-4 decoration-accent hover:text-accent">nail art</a>. We believe beautiful nails are not a luxury. They're a form of self-care every person deserves.</p>
+        <p>Since opening our doors, we've served hundreds of delighted clients, building a reputation for excellence, creativity, and unmatched attention to detail. Every visit is a journey into luxury.</p>
+      </div>
+      <a href="/contact" class="inline-flex items-center gap-3 mt-10 px-7 py-4 rounded-full text-white text-sm font-semibold tracking-wide transition-all duration-300 hover:scale-105 active:scale-95 bg-accent">Book an Appointment</a>
+    </div>
+    <div class="grid grid-cols-2 gap-3">
+      {{ img('/images/5.webp', 'The Nail Bar UG salon entrance at The Cube, Kampala', '(min-width: 1024px) 300px, 50vw', 'rounded-2xl w-full h-72 object-cover', ar=0.9) }}
+      {{ img('/images/7.webp', 'The Nail Bar UG nail technician team', '(min-width: 1024px) 300px, 50vw', 'rounded-2xl w-full h-72 object-cover mt-12', ar=0.9) }}
+    </div>
+  </div>
+</section>
+
+<section class="py-28 bg-page">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12">
+    <div class="text-center mb-16">
+      {{ m.label('What Drives Us') }}
+      <h2 class="font-display text-5xl sm:text-6xl text-ink">Our Values</h2>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      {% for v in site.values %}
+      <div data-reveal class="reveal delay-{{ (loop.index0 % 3) * 100 + 100 }} p-8 rounded-2xl border group border-line bg-elevated">
+        <div class="w-10 h-10 rounded-xl mb-6 flex items-center justify-center bg-accent-muted"><div class="w-3 h-3 rounded-full bg-accent"></div></div>
+        <h3 class="font-display text-2xl mb-3 text-ink">{{ v.title }}</h3>
+        <p class="text-sm leading-relaxed text-soft">{{ v.desc }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section data-reveal class="py-28 bg-elevated">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-start">
+      <div>
+        {{ m.label('The Difference') }}
+        <h2 class="font-display text-5xl sm:text-6xl leading-tight text-ink">Why Choose<br> The Nail Bar</h2>
+      </div>
+      <div class="space-y-8">
+        {% for w in site.whyUs %}
+        <div class="reveal delay-{{ (loop.index0 % 4) * 100 + 100 }} flex gap-5 pb-8 border-b last:border-0 last:pb-0 border-line">
+          <span class="font-display text-3xl shrink-0 w-10 text-right text-accent !leading-none">0{{ loop.index }}</span>
+          <div>
+            <h3 class="font-semibold mb-2 text-sm text-ink">{{ w[0] }}</h3>
+            <p class="text-sm leading-relaxed text-soft">{{ w[1] }}</p>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-28 bg-muted">
+  {% set labelMb = 'mb-6' %}{% include "partials/reviews.html" %}
+</section>
+{% endblock %}

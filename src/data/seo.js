@@ -1,5 +1,6 @@
 import { services, servicePath } from './services.js'
 import { videoClips, getClip } from './videos.js'
+import { galleryItems } from './gallery.js'
 
 export const SITE_URL = 'https://thenailbarug.com'
 export const SITE_NAME = 'The Nail Bar UG'
@@ -18,7 +19,7 @@ export const pageSeo = {
   '/': {
     title: 'Luxury Nail Salon in Kampala',
     description:
-      'Experience luxury nail care at The Nail Bar UG. Professional manicures, pedicures, acrylic nails, gel nails, and beauty treatments in Kampala, Uganda.',
+      'Experience luxury nail care at The Nail Bar UG. Professional manicures, pedicures, acrylics, gel nails, lashes and brows at The Cube, Kampala.',
     imageAlt: 'Luxury nail art at The Nail Bar UG, Kampala',
   },
   '/about': {
@@ -36,7 +37,7 @@ export const pageSeo = {
     imageAlt: 'Manicure service at The Nail Bar UG, Kampala',
   },
   '/gallery': {
-    title: 'Gallery: Nail Art Portfolio',
+    title: 'Nail Art Gallery in Kampala',
     description:
       'Browse our portfolio of stunning nail art, gel manicures, acrylic extensions, pedicures, lash extensions, and beauty work at The Nail Bar UG in Kampala.',
     image: `${SITE_URL}/images/burgundy-pink-floral-nails.jpg`,
@@ -48,7 +49,7 @@ export const pageSeo = {
       'Book your nail appointment at The Nail Bar UG in Kampala. Call +256 772 054 361 or fill out our online form. Open 7 days: Mon–Sat 9 AM – 9 PM, Sun 9 AM – 7 PM.',
     imageAlt: 'Book an appointment at The Nail Bar UG, Kampala',
   },
-  // One landing page per service (src/pages/ServicePage.jsx)
+  // One landing page per service (src/templates/pages/service.html)
   ...Object.fromEntries(services.map((svc) => [servicePath(svc), {
     title: svc.page.seoTitle,
     description: svc.page.metaDescription,
@@ -62,24 +63,23 @@ export function getFullTitle(title) {
 }
 
 export function getBreadcrumbSchema(path, title) {
+  if (path === '/') return null // a one-item trail says nothing
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
       // Nested pages (/services/manicures) get every parent level as a crumb
-      ...(path && path !== '/'
-        ? path.split('/').slice(1).map((_, i, parts) => {
-          const p = `/${parts.slice(0, i + 1).join('/')}`
-          return { '@type': 'ListItem', position: i + 2, name: pageLabels[p] || title, item: `${SITE_URL}${p}` }
-        })
-        : []),
+      ...path.split('/').slice(1).map((_, i, parts) => {
+        const p = `/${parts.slice(0, i + 1).join('/')}`
+        return { '@type': 'ListItem', position: i + 2, name: pageLabels[p] || title, item: `${SITE_URL}${p}` }
+      }),
     ],
   }
 }
 
 // ── Structured data ─────────────────────────────────────────────────────────
-// Baked into every page's static HTML by scripts/prerender.mjs, so crawlers
+// Baked into every page's static HTML by scripts/build.mjs, so crawlers
 // see it without running JavaScript. The WebSite node is what makes Google
 // show "The Nail Bar UG" as the site name instead of the bare domain.
 const BUSINESS_ID = `${SITE_URL}/#business`
@@ -115,7 +115,8 @@ export const siteSchema = {
         addressCountry: 'UG',
       },
       geo: { '@type': 'GeoCoordinates', latitude: 0.3384357, longitude: 32.5850633 },
-      hasMap: 'https://www.google.com/maps?q=0.3384357,32.5850633',
+      // The salon's own Google Maps listing (same place as the contact page map)
+      hasMap: 'https://www.google.com/maps?cid=1480600861607042701',
       openingHoursSpecification: [
         {
           '@type': 'OpeningHoursSpecification',
@@ -228,3 +229,31 @@ export function getServiceSchema(path) {
     ],
   }
 }
+
+// ── Gallery ─────────────────────────────────────────────────────────────────
+export function getGallerySchema(path) {
+  if (path !== '/gallery') return null
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ImageGallery',
+    '@id': `${SITE_URL}/gallery#photos`,
+    name: 'Nail art by The Nail Bar UG',
+    image: galleryItems.map((g) => ({
+      '@type': 'ImageObject',
+      contentUrl: `${SITE_URL}${g.image}`,
+      name: g.title,
+      creditText: SITE_NAME,
+      creator: { '@id': BUSINESS_ID },
+    })),
+  }
+}
+
+// Everything one page needs, in the order it is written into <head>.
+export const getSchemas = (path, meta) => [
+  siteSchema,
+  getPageSchema(path, meta),
+  getBreadcrumbSchema(path, meta.title),
+  getServiceSchema(path),
+  getVideoSchema(path),
+  getGallerySchema(path),
+].filter(Boolean)
