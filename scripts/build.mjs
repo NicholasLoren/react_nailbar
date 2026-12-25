@@ -1,7 +1,7 @@
 // Builds the whole site into dist/ as plain HTML, CSS and JavaScript.
 //
 //   src/templates + src/data  → one finished HTML file per page (Nunjucks)
-//   src/css/site.css          → /assets/site-<hash>.css (Tailwind, only used classes)
+//   src/css/site.css          → written into each page (Tailwind, only used classes)
 //   src/js/main.js            → /assets/main-<hash>.js  (minified)
 //   public/                   → copied as is, plus resized copies of every photo
 //
@@ -49,7 +49,7 @@ cpSync(PUBLIC, DIST, { recursive: true })
 // Every photo and video poster gets smaller copies, so phones download a phone-
 // sized file. Results are cached in node_modules/.cache, which Netlify keeps
 // between deploys.
-const WIDTHS = [160, 320, 480, 640, 800, 1080]
+const WIDTHS = [160, 320, 400, 480, 640, 720, 800, 1080]
 const CACHE = join(ROOT, 'node_modules/.cache/nailbar-images')
 mkdirSync(CACHE, { recursive: true })
 
@@ -80,7 +80,6 @@ const font = (pkg, file) => readFileSync(join(ROOT, `node_modules/@fontsource-va
 const assets = {
   fontDisplay: writeHashed('cormorant-garamond', 'woff2', font('cormorant-garamond', 'cormorant-garamond-latin-wght-normal')),
   fontBody: writeHashed('inter', 'woff2', font('inter', 'inter-latin-wght-normal')),
-  css: '__CSS__', // known only once the pages have been rendered
 }
 
 if (existsSync(join(ROOT, '.env'))) process.loadEnvFile(join(ROOT, '.env'))
@@ -193,10 +192,11 @@ const css = await postcss([
   { from: undefined },
 )
 const minCss = await esbuild.transform(css.css, { loader: 'css', minify: true, target: ['chrome100', 'safari15', 'firefox100'] })
-const cssUrl = writeHashed('site', 'css', minCss.code)
+const styles = minCss.code.trim()
 
 for (const { html, files } of Object.values(pages)) {
-  const out = html.replaceAll('__CSS__', cssUrl).replace(/^\s+/gm, '').replace(/\n{2,}/g, '\n')
+  // Inside the page, the CSS (about 7 KB compressed) needs no second request before the first paint
+  const out = html.replace(/^\s+/gm, '').replace(/\n{2,}/g, '\n').replace('__CSS__', () => styles)
   for (const file of files) write(file, out)
 }
 
@@ -229,4 +229,4 @@ ${photos.map((p) => `    <image:image><image:loc>${xml(p)}</image:loc></image:im
 `)
 
 const kb = (url) => `${(statSync(join(DIST, url)).size / 1024).toFixed(1)} KB`
-console.log(`Built ${Object.keys(seo).length} pages + 404 + sitemap in ${((Date.now() - started) / 1000).toFixed(1)}s (CSS ${kb(cssUrl)}, JS ${kb(assets.js)})`)
+console.log(`Built ${Object.keys(seo).length} pages + 404 + sitemap in ${((Date.now() - started) / 1000).toFixed(1)}s (CSS ${(styles.length / 1024).toFixed(1)} KB, JS ${kb(assets.js)})`)

@@ -83,6 +83,11 @@ if (slideshow) {
     schedule()
   }
 
+  const showSlides = () => slideshow.setAttribute('data-ready', '')
+  if (document.readyState === 'complete') showSlides()
+  else addEventListener('load', showSlides, { once: true })
+  slideshow.addEventListener('pointerdown', showSlides, { once: true })
+
   $('[data-prev]', slideshow).addEventListener('click', () => goTo(current - 1))
   $('[data-next]', slideshow).addEventListener('click', () => goTo(current + 1))
   dots.forEach((d, i) => d.addEventListener('click', () => goTo(i)))

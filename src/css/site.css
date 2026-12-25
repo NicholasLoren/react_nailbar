@@ -144,6 +144,9 @@
   .hero-text-3 { animation: heroReveal 1s cubic-bezier(.22,1,.36,1) 0.65s both; }
   .hero-image  { animation: heroReveal 1.2s cubic-bezier(.22,1,.36,1) 0.4s both; }
 
+  /* Slides 2+ wait until the page has loaded (main.js), so they don't slow the first photo */
+  [data-slideshow]:not([data-ready]) [data-slide]:not(:first-child) img { display: none; }
+
   /* ─── Gradient text ─── */
   .text-gradient {
     background: linear-gradient(135deg, var(--accent) 0%, var(--gold) 100%);

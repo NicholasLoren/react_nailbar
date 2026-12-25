@@ -23,7 +23,7 @@
         <div data-slideshow role="group" aria-roledescription="carousel" aria-label="Our nail work" class="relative w-full h-full rounded-3xl overflow-hidden">
           <div data-track class="absolute inset-0 flex h-full cursor-grab active:cursor-grabbing select-none touch-pan-y transition-transform duration-700 ease-spring">
             {% for src in site.heroSlides %}
-            <div class="w-full h-full flex-shrink-0">{{ img(src, altFor(src), '(min-width: 1280px) 560px, (min-width: 1024px) 45vw, 90vw', 'w-full h-full object-cover pointer-events-none', eager=loop.first, priority=loop.first, ar=0.9) }}</div>
+            <div data-slide class="w-full h-full flex-shrink-0">{{ img(src, altFor(src), '(min-width: 1280px) 560px, (min-width: 1024px) 45vw, 90vw', 'w-full h-full object-cover pointer-events-none', eager=loop.first, priority=loop.first, ar=0.9) }}</div>
             {% endfor %}
           </div>
           <div class="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent pointer-events-none"></div>
